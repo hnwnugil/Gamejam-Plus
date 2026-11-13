@@ -1,0 +1,12 @@
+{
+    "name": "WarungMadura.Gameplay.Editor",
+    "rootNamespace": "WarungMadura.Gameplay.Editor",
+    "references": [
+        "WarungMadura.Core",
+        "WarungMadura.Gameplay"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": false
+}

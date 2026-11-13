@@ -1,0 +1,8 @@
+namespace WarungMadura.Core
+{
+    // Urutan nilai tersimpan di .asset sebagai angka: hanya tambah di akhir, jangan sisipkan.
+    public enum Decision { Serve, Refuse }
+    public enum InspectTool { KTP, Phone }
+    public enum EndingId { WarungBerkah, LarisTapiRusak, DipecatJuragan }
+    public enum UniformType { None, SD, SMP, SMA }
+}
