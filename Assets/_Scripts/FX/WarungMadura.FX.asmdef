@@ -1,0 +1,16 @@
+{
+    "name": "WarungMadura.FX",
+    "rootNamespace": "WarungMadura.FX",
+    "references": [
+        "GUID:2c5596d5c0076be658e1eb1c296bd0f8"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
