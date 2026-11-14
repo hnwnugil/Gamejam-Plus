@@ -172,3 +172,6 @@ LightingData.asset     binary
 
 # Dikeluarkan dari LFS: kuota LFS GitHub habis, file ini kecil (350 KB)
 Assets/TextMesh[[:space:]]Pro/Fonts/LiberationSans.ttf -filter -diff -merge binary
+
+# Dikeluarkan dari LFS: kuota LFS GitHub habis, sprite pixel art kecil (total < 100 KB)
+Assets/Art/**/*.png -filter -diff -merge binary
