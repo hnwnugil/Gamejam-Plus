@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89214d7b66a1d517ea54bb682768f1cc, type: 3}
+  m_Name: SBX_CUS_AnakSD
+  m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.CustomerData
+  Id: SBX_CUS_AnakSD
+  Body: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  Head: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  Outfit: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  Expressions: []
+  RequestText: Rokok satu bungkus... buat bapak saya.
+  Price: 25000
+  HasKTP: 0
+  KtpAge: 0
+  KtpName: 
+  KtpBirth: 
+  KtpAddress: 
+  KtpPhoto: {fileID: 0}
+  Uniform: 1
+  PhoneScreen: {fileID: 0}
+  PhoneIsGambling: 0
+  PhoneApps: []
+  Dialogue:
+  - Id: root
+    CustomerLine: 
+    Choices:
+    - PlayerLine: Bapakmu kok nggak beli sendiri?
+      NextNodeId: bapak
+      Requires: 0
+    - PlayerLine: Uangnya dari siapa?
+      NextNodeId: uang
+      Requires: 0
+    - PlayerLine: Nggak bawa KTP? Kelas berapa kamu?
+      NextNodeId: kelas
+      Requires: 1
+  - Id: bapak
+    CustomerLine: Bapak lagi... capek, Mas.
+    Choices:
+    - PlayerLine: Bapakmu di rumah sekarang?
+      NextNodeId: rumah
+      Requires: 0
+    - PlayerLine: Biasanya bapakmu rokoknya apa?
+      NextNodeId: merk
+      Requires: 0
+  - Id: rumah
+    CustomerLine: I-iya. Lagi tidur.
+    Choices:
+    - PlayerLine: Tadi capek, sekarang tidur?
+      NextNodeId: bohong
+      Requires: 0
+    - PlayerLine: Ya sudah, salam buat bapakmu.
+      NextNodeId: salam
+      Requires: 0
+  - Id: bohong
+    CustomerLine: ...Jangan bilang Ibu ya, Mas.
+    Choices: []
+  - Id: salam
+    CustomerLine: Iya, Mas!
+    Choices: []
+  - Id: merk
+    CustomerLine: Eh... yang itu. Yang bungkusnya merah.
+    Choices:
+    - PlayerLine: Di sini bungkus merah ada tiga macam.
+      NextNodeId: tiga
+      Requires: 0
+  - Id: tiga
+    CustomerLine: Yang... yang mana saja, Mas.
+    Choices: []
+  - Id: uang
+    CustomerLine: Dari Bapak. Eh, uang jajan saya.
+    Choices:
+    - PlayerLine: Jadi dari Bapak atau uang jajan?
+      NextNodeId: jajan
+      Requires: 0
+  - Id: jajan
+    CustomerLine: ...Uang jajan. Saya nabung seminggu.
+    Choices: []
+  - Id: kelas
+    CustomerLine: Kelas lima, Mas...
+    Choices:
+    - PlayerLine: Kelas lima belum boleh beli rokok.
+      NextNodeId: belum
+      Requires: 0
+    - PlayerLine: Teman-temanmu juga merokok?
+      NextNodeId: teman
+      Requires: 0
+  - Id: belum
+    CustomerLine: Tapi teman saya boleh di warung sebelah.
+    Choices:
+    - PlayerLine: Warung sebelah bukan urusan saya.
+      NextNodeId: sebelah
+      Requires: 0
+  - Id: sebelah
+    CustomerLine: Yah, Mas... sekali ini saja.
+    Choices: []
+  - Id: teman
+    CustomerLine: Yang kelas enam semua sudah, Mas.
+    Choices: []
+  CorrectDecision: 0
+  CutsceneOnServe: {fileID: 11400000, guid: 0e97df7565e7c8f4b9d996fe3b9b62e6, type: 2}
+  CutsceneOnRefuse: {fileID: 11400000, guid: 3cf7122a2af9c1f269eb3bc54ecf433a, type: 2}
+  FlagsOnServe:
+  - sold_cigarette_to_kid
+  FlagsOnRefuse: []
+  RequiredFlags: []
+  VoicePitch: 1

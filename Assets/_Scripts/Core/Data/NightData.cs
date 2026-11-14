@@ -6,6 +6,7 @@ namespace WarungMadura.Core
     public class NightData : ScriptableObject
     {
         public int NightNumber;
+        public string DateText;                    // tanggal "hari ini" di HUD, acuan menghitung umur dari KTP
         public CustomerData[] Customers;           // urutan tetap
         public int DepositTarget;
     }

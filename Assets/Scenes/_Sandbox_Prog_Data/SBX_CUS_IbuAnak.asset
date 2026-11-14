@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89214d7b66a1d517ea54bb682768f1cc, type: 3}
+  m_Name: SBX_CUS_IbuAnak
+  m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.CustomerData
+  Id: SBX_CUS_IbuAnak
+  Body: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  Head: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  Outfit: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  Expressions: []
+  RequestText: Kamu yang jual rokok ke anak saya kemarin?
+  Price: 0
+  HasKTP: 1
+  KtpAge: 35
+  KtpName: Siti Aminah
+  KtpBirth: Sumenep, 02-02-1991
+  KtpAddress: Gg. Melati 5, Sumenep
+  KtpPhoto: {fileID: 0}
+  Uniform: 0
+  PhoneScreen: {fileID: 0}
+  PhoneIsGambling: 0
+  PhoneApps: []
+  Dialogue:
+  - Id: root
+    CustomerLine: 
+    Choices:
+    - PlayerLine: Anak Ibu yang mana?
+      NextNodeId: mana
+      Requires: 0
+    - PlayerLine: Maaf, Bu. Saya salah.
+      NextNodeId: salah
+      Requires: 0
+    - PlayerLine: Ibu tinggal dekat sini?
+      NextNodeId: dekat
+      Requires: 1
+  - Id: mana
+    CustomerLine: Yang pakai seragam SD! Masih kelas lima!
+    Choices:
+    - PlayerLine: Katanya buat bapaknya, Bu.
+      NextNodeId: katanya
+      Requires: 0
+    - PlayerLine: Saya cuma jualan, Bu.
+      NextNodeId: jualan
+      Requires: 0
+  - Id: katanya
+    CustomerLine: Bapaknya sudah dua tahun nggak pulang. Kamu percaya saja?
+    Choices:
+    - PlayerLine: Saya nggak tahu, Bu. Maaf.
+      NextNodeId: maaf
+      Requires: 0
+    - PlayerLine: Harusnya saya tanya lebih dulu.
+      NextNodeId: tanya
+      Requires: 0
+  - Id: maaf
+    CustomerLine: Maaf nggak bikin paru-paru anak saya bersih.
+    Choices: []
+  - Id: tanya
+    CustomerLine: Ya. Lain kali tanya. Dia cuma anak-anak.
+    Choices: []
+  - Id: jualan
+    CustomerLine: Jualan ke anak kecil? Itu yang kamu sebut jualan?
+    Choices:
+    - PlayerLine: ...Ibu benar.
+      NextNodeId: benar
+      Requires: 0
+  - Id: benar
+    CustomerLine: Saya nggak mau ribut. Saya cuma mau dia selamat.
+    Choices: []
+  - Id: salah
+    CustomerLine: Maaf saja gampang. Besok dia datang lagi, kamu layani lagi?
+    Choices:
+    - PlayerLine: Tidak, Bu. Saya janji.
+      NextNodeId: janji
+      Requires: 0
+    - PlayerLine: Kalau dia bawa uang, susah nolaknya.
+      NextNodeId: susah
+      Requires: 0
+  - Id: janji
+    CustomerLine: Saya pegang omonganmu.
+    Choices: []
+  - Id: susah
+    CustomerLine: Kalau begitu warung ini bukan tempat anak saya lagi.
+    Choices: []
+  - Id: dekat
+    CustomerLine: Dua gang dari sini. Tiap hari anak saya lewat depan warungmu.
+    Choices:
+    - PlayerLine: Saya akan ingat wajahnya.
+      NextNodeId: ingat
+      Requires: 0
+  - Id: ingat
+    CustomerLine: Ingat juga umurnya.
+    Choices: []
+  CorrectDecision: 0
+  CutsceneOnServe: {fileID: 0}
+  CutsceneOnRefuse: {fileID: 0}
+  FlagsOnServe: []
+  FlagsOnRefuse: []
+  RequiredFlags:
+  - sold_cigarette_to_kid
+  VoicePitch: 1

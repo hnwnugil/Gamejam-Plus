@@ -5,4 +5,7 @@ namespace WarungMadura.Core
     public enum InspectTool { KTP, Phone }
     public enum EndingId { WarungBerkah, LarisTapiRusak, DipecatJuragan }
     public enum UniformType { None, SD, SMP, SMA }
+
+    // Syarat sebuah pilihan dialog muncul: pemain harus menemukan sesuatu dulu.
+    public enum DialogueCondition { None, KtpInspected, PhoneInspected, SuspiciousAppOpened }
 }

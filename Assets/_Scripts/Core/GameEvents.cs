@@ -21,6 +21,8 @@ namespace WarungMadura.Core
         public static event Action<CutsceneData> CutsceneStarted;
         public static event Action<CutsceneData> CutsceneEnded;
         public static event Action<EndingId> GameEnded;
+        public static event Action<CustomerData, DialogueNode> CustomerAnswered;   // pembeli menjawab pertanyaan
+        public static event Action<CustomerData, PhoneApp> PhoneAppOpened;
 
         public static void RaiseNightStarted(int night) => NightStarted?.Invoke(night);
         public static void RaiseCustomerArrived(CustomerData c) => CustomerArrived?.Invoke(c);
@@ -33,6 +35,8 @@ namespace WarungMadura.Core
         public static void RaiseCutsceneStarted(CutsceneData c) => CutsceneStarted?.Invoke(c);
         public static void RaiseCutsceneEnded(CutsceneData c) => CutsceneEnded?.Invoke(c);
         public static void RaiseGameEnded(EndingId id) => GameEnded?.Invoke(id);
+        public static void RaiseCustomerAnswered(CustomerData c, DialogueNode answer) => CustomerAnswered?.Invoke(c, answer);
+        public static void RaisePhoneAppOpened(CustomerData c, PhoneApp app) => PhoneAppOpened?.Invoke(c, app);
 
         // Domain reload dimatikan (EnterPlayModeOptions), jadi field static tidak ter-reset
         // antar Play. Tanpa ini, pendengar dari sesi Play sebelumnya ikut terpanggil.
@@ -50,6 +54,8 @@ namespace WarungMadura.Core
             CutsceneStarted = null;
             CutsceneEnded = null;
             GameEnded = null;
+            CustomerAnswered = null;
+            PhoneAppOpened = null;
         }
     }
 }
