@@ -169,3 +169,6 @@ Packages/packages-lock.json linguist-generated
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+
+# Dikeluarkan dari LFS: kuota LFS GitHub habis, file ini kecil (350 KB)
+Assets/TextMesh[[:space:]]Pro/Fonts/LiberationSans.ttf -filter -diff -merge binary

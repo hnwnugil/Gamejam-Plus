@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1d77d0c8d7c5d0cfb0f8ff23ec6e4cf, type: 3}
+  m_Name: SBX_NGT_01
+  m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.NightData
+  NightNumber: 1
+  Customers:
+  - {fileID: 11400000, guid: 31a482c37b4ec58b1b4a916b1d6db1e5, type: 2}
+  - {fileID: 11400000, guid: 8497ae16f1ce3f84f959e386d5550f03, type: 2}
+  - {fileID: 11400000, guid: 259396911551ac3bca8fa6ae64158f18, type: 2}
+  DepositTarget: 30000

@@ -1,0 +1,10 @@
+{
+    "name": "WarungMadura.Gameplay",
+    "rootNamespace": "WarungMadura.Gameplay",
+    "references": [
+        "WarungMadura.Core",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+    ],
+    "autoReferenced": true
+}

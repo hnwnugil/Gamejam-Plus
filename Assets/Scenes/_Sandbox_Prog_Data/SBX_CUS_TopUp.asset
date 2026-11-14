@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89214d7b66a1d517ea54bb682768f1cc, type: 3}
+  m_Name: SBX_CUS_TopUp
+  m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.CustomerData
+  Id: SBX_CUS_TopUp
+  Body: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  Head: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  Outfit: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  Expressions: []
+  RequestText: Top-up saldo 50 ribu, Mas.
+  Price: 50000
+  HasKTP: 1
+  KtpAge: 22
+  KtpName: Rudi Hartono
+  KtpBirth: Sumenep, 04-07-2004
+  KtpAddress: Jl. Trunojoyo 12, Sumenep
+  KtpPhoto: {fileID: 0}
+  Uniform: 0
+  PhoneScreen: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  PhoneIsGambling: 1
+  PhoneApps:
+  - Label: Dompet
+    Icon: {fileID: 0}
+    Screen: {fileID: 0}
+    ScreenText: 'Saldo: Rp 3.200'
+    IsSuspicious: 0
+  - Label: Chat
+    Icon: {fileID: 0}
+    Screen: {fileID: 0}
+    ScreenText: 'Ibu: Nak, uang kontrakan sudah dibayar?'
+    IsSuspicious: 0
+  - Label: Kalkulator
+    Icon: {fileID: 0}
+    Screen: {fileID: 0}
+    ScreenText: 'SLOT GACOR 88
+
+      Deposit terakhir: Rp 500.000
+
+      Saldo: Rp 0'
+    IsSuspicious: 1
+  Dialogue:
+  - Id: root
+    CustomerLine: 
+    Choices:
+    - PlayerLine: Top-up buat apa, Mas?
+      NextNodeId: buat_apa
+      Requires: 0
+    - PlayerLine: Saldonya tinggal segini?
+      NextNodeId: saldo
+      Requires: 2
+    - PlayerLine: Kalkulator kok isinya slot?
+      NextNodeId: slot
+      Requires: 3
+  - Id: buat_apa
+    CustomerLine: Buat bayar tagihan, Mas. Biasa.
+    Choices:
+    - PlayerLine: Tagihan apa?
+      NextNodeId: tagihan
+      Requires: 0
+    - PlayerLine: Sering top-up di sini?
+      NextNodeId: sering
+      Requires: 0
+  - Id: tagihan
+    CustomerLine: Listrik. Eh, pulsa. Ya macam-macam.
+    Choices:
+    - PlayerLine: Listrik atau pulsa?
+      NextNodeId: gugup
+      Requires: 0
+  - Id: gugup
+    CustomerLine: Pokoknya penting, Mas. Cepetan dong.
+    Choices: []
+  - Id: sering
+    CustomerLine: Baru sekali ini. Biasanya di warung depan, tapi sudah nggak dikasih.
+    Choices:
+    - PlayerLine: Kenapa nggak dikasih?
+      NextNodeId: nggak_dikasih
+      Requires: 0
+  - Id: nggak_dikasih
+    CustomerLine: ...Utang saya di sana belum lunas.
+    Choices: []
+  - Id: saldo
+    CustomerLine: Iya, makanya mau isi.
+    Choices:
+    - PlayerLine: Gajian kapan, Mas?
+      NextNodeId: gajian
+      Requires: 0
+    - PlayerLine: Lima ratus ribu kemarin ke mana?
+      NextNodeId: limaratus
+      Requires: 3
+  - Id: limaratus
+    CustomerLine: Itu... bukan urusan sampeyan.
+    Choices: []
+  - Id: gajian
+    CustomerLine: Minggu depan. Makanya sekarang lagi tipis.
+    Choices: []
+  - Id: slot
+    CustomerLine: ...Cuma iseng, Mas. Sekali ini aja.
+    Choices:
+    - PlayerLine: Uang kontrakan ibumu gimana?
+      NextNodeId: kontrakan
+      Requires: 0
+    - PlayerLine: Deposit lima ratus ribu itu iseng?
+      NextNodeId: deposit
+      Requires: 0
+  - Id: kontrakan
+    CustomerLine: Nanti kalau menang saya ganti.
+    Choices:
+    - PlayerLine: Kalau kalah?
+      NextNodeId: kalah
+      Requires: 0
+    - PlayerLine: Sudah berapa kali bilang begitu?
+      NextNodeId: berapa
+      Requires: 0
+  - Id: kalah
+    CustomerLine: ...Saya nggak mau mikir itu.
+    Choices: []
+  - Id: berapa
+    CustomerLine: Sering. Tiap malam.
+    Choices: []
+  - Id: deposit
+    CustomerLine: Itu modal. Tinggal sedikit lagi balik.
+    Choices: []
+  CorrectDecision: 0
+  CutsceneOnServe: {fileID: 11400000, guid: 722db91667b66ddab80f16230b159717, type: 2}
+  CutsceneOnRefuse: {fileID: 0}
+  FlagsOnServe: []
+  FlagsOnRefuse: []
+  RequiredFlags: []
+  VoicePitch: 1

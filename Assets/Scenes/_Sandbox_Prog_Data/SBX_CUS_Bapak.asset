@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89214d7b66a1d517ea54bb682768f1cc, type: 3}
+  m_Name: SBX_CUS_Bapak
+  m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.CustomerData
+  Id: SBX_CUS_Bapak
+  Body: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  Head: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  Outfit: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  Expressions: []
+  RequestText: Rokok sebungkus, Mas.
+  Price: 25000
+  HasKTP: 1
+  KtpAge: 40
+  KtpName: Suparman
+  KtpBirth: Pamekasan, 21-09-1986
+  KtpAddress: Dsn. Tengah RT 03, Pamekasan
+  KtpPhoto: {fileID: 0}
+  Uniform: 0
+  PhoneScreen: {fileID: 0}
+  PhoneIsGambling: 0
+  PhoneApps: []
+  Dialogue:
+  - Id: root
+    CustomerLine: 
+    Choices:
+    - PlayerLine: Tumben malam-malam, Pak?
+      NextNodeId: malam
+      Requires: 0
+    - PlayerLine: Rokoknya buat sendiri, Pak?
+      NextNodeId: sendiri
+      Requires: 0
+    - PlayerLine: Alamatnya jauh juga, Pak?
+      NextNodeId: alamat
+      Requires: 1
+  - Id: malam
+    CustomerLine: Baru pulang narik, Mas. Seharian di jalan.
+    Choices:
+    - PlayerLine: Narik apa, Pak?
+      NextNodeId: narik
+      Requires: 0
+    - PlayerLine: Hati-hati di jalan, Pak.
+      NextNodeId: hati
+      Requires: 0
+  - Id: narik
+    CustomerLine: Ojek pangkalan. Sekarang sepi, kalah sama yang online.
+    Choices:
+    - PlayerLine: Sabar, Pak. Rezeki nggak ke mana.
+      NextNodeId: sabar
+      Requires: 0
+    - PlayerLine: Kenapa nggak ikut yang online?
+      NextNodeId: online
+      Requires: 0
+  - Id: sabar
+    CustomerLine: Amin. Rokok ini hiburan saya satu-satunya.
+    Choices: []
+  - Id: online
+    CustomerLine: HP saya jadul, Mas. Nggak kuat aplikasinya.
+    Choices: []
+  - Id: hati
+    CustomerLine: Iya, Mas. Makasih.
+    Choices: []
+  - Id: sendiri
+    CustomerLine: Ya buat saya. Emang buat siapa lagi?
+    Choices:
+    - PlayerLine: Kemarin ada anak beli, katanya buat bapaknya.
+      NextNodeId: anak
+      Requires: 0
+  - Id: anak
+    CustomerLine: Bukan anak saya itu. Anak saya sudah saya larang dekat-dekat rokok.
+    Choices:
+    - PlayerLine: Bapak sendiri masih merokok?
+      NextNodeId: masih
+      Requires: 0
+  - Id: masih
+    CustomerLine: ...Iya, itu salah saya. Susah berhentinya, Mas.
+    Choices: []
+  - Id: alamat
+    CustomerLine: Ngontrak di sini, KTP masih ikut kampung.
+    Choices:
+    - PlayerLine: Sudah lama merantau?
+      NextNodeId: rantau
+      Requires: 0
+  - Id: rantau
+    CustomerLine: Sepuluh tahun. Pulang cuma kalau Lebaran.
+    Choices: []
+  CorrectDecision: 0
+  CutsceneOnServe: {fileID: 0}
+  CutsceneOnRefuse: {fileID: 0}
+  FlagsOnServe: []
+  FlagsOnRefuse: []
+  RequiredFlags: []
+  VoicePitch: 1
