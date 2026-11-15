@@ -1,34 +1,74 @@
 # Serah-terima Tech Art & Musik → Programmer
 
-Semua efek dan audio hanya **mendengarkan `GameEvents`**; tidak ada yang mengubah state gameplay.
-Cukup taruh prefab di `Main.unity`, tidak perlu memanggil apa pun dari kode.
+Semua efek dan audio hanya **mendengarkan `GameEvents`** (dan membaca `ICustomerReader`); tidak ada yang mengubah
+state gameplay. Kode Programmer (`GameManager`, `CustomerView`, `KtpCard`, `HUD`, `EndingScreen`, dst.) **tidak diubah**.
 
-## 1. Prefab yang dipasang di `Main.unity`
+## 0. Status singkat
 
-| Prefab | Isi | Catatan pemasangan |
-|---|---|---|
-| `Prefabs/Audio/AUD_AudioRig` | AudioManager + GameplaySfx, AmbienceSwitcher, CutsceneAudio, MusicPlayer, VoiceBabble | Taruh di root scene. Referensi antarkomponen dan mixer `MIX_Main` sudah tersambung. |
-| `Prefabs/FX/FX_ScreenFade` | Canvas Overlay, Sort Order **100**, layar hitam | Scene dibuka **hitam**, lalu terang saat `NightStarted`. Jangan pasang canvas lain di atas 100. |
-| `Prefabs/FX/FX_CameraShake` | Shake ±0.2 dtk saat Tolak | Target kosong = `Camera.main`; pastikan Main Camera ber-tag MainCamera. |
+- Semua polish sudah terpasang dan dites di **`Scenes/_Sandbox_TechArt.unity`**. Sandbox ini berisi salinan
+  `GameManager`, `Customer`, `HUDCanvas`, `CutsceneCanvas` dari `Main` (grup `--- GAMEPLAY`), jadi bisa dimainkan
+  penuh dari malam 1 sampai ending.
+- **`Main.unity` belum memakai hasil polish** (masih versi lama tanpa audio, lighting, HUD baru).
+- Build settings: **`Menu` → `Main`**. Build WebGL percobaan (Menu → sandbox): 12.7 MB, 60 fps di browser, tanpa error.
 
-**Jangan dibawa ke Main:** `FxTestRaiser` dan `CUT_Mock` (khusus sandbox Tech Art).
+**Untuk build final ada dua pilihan:**
+1. **Pindahkan isi sandbox ke `Main`** (bagian 2 di bawah), atau
+2. **Pakai sandbox sebagai scene game**: ubah `MainMenu._sceneName` di `Menu.unity` ke `_Sandbox_TechArt`,
+   aktifkan sandbox di build settings, dan matikan objek `--- TEST`.
 
-## 2. Event → efek/audio
+## 1. Alur scene
+
+| Scene | Isi |
+|---|---|
+| `Menu.unity` | Latar warung redup, judul, tombol **Mulai** (`MainMenu` → `Main`) dan **Keluar** (`MenuQuit`, otomatis disembunyikan di WebGL). Klik Mulai juga membuka izin audio browser. |
+| `Main.unity` | Game (versi Programmer). `EndingScreen._sceneName` = `Main` (main ulang). |
+| `_Sandbox_TechArt.unity` | Game + semua polish. `EndingScreen._sceneName` = `Menu`. |
+
+## 2. Yang perlu dipindahkan ke `Main` (pilihan 1)
+
+| Bagian | Cara |
+|---|---|
+| Audio | Taruh prefab **`Prefabs/Audio/AUD_AudioRig`** di root scene (AudioManager+GameplaySfx, Ambience, CutsceneAudio, Music, Voice; semua referensi sudah tersambung). |
+| Fade & shake | Prefab **`Prefabs/FX/FX_ScreenFade`** (Overlay, Sort Order 100, scene dibuka hitam) dan **`FX_CameraShake`** (target kosong = `Camera.main`). |
+| Kamera & lighting 2D | Kamera: ortho **3.6**, latar `#0B0D14` **alpha 255**, **Renderer index 1** (`Settings/Renderer2D_Warung`). Salin grup `--- LIGHTING` (`Light_Global`, `Light_Neon` + `LightFlicker`, `Light_Etalase`). Semua sprite pakai material **Sprite-Lit-Default**. |
+| Latar & etalase | Sprite `warung madura` (layer Background) + **`Mask_Etalase`** (Sprite Mask, y = −2.14). |
+| Pembeli | Objek `Customer` di **y = −2.0**, sorting layer **Customer**, keempat SpriteRenderer **Visible Inside Mask**. Tambah **`FX_CustomerMotion`** (isi `_customer`, `_anchor` = Body, frame Shadow8–14 / Shadow1–7). |
+| HUD | Salin `HUDCanvas` sandbox (sudah memakai aset `Art/UI/UI UX_`), atau tiru: panel Malam/Rp, bubble `dialog.png`, bar kesabaran, pilihan `Bar jawaban` (9-slice), tombol bergambar, kertas `Laporan malam`, kartu KTP 351×213 dengan anak `Art`. |
+| Efek HUD | **`FX_HudFeedback`** (panel uang membal, teks `MoneyFloat` "+Rp X", bar kesabaran berdenyut < 30%; `_reader` = GameManager). |
+| KTP bergambar | **`FX_KtpArt`**: gambar KTP UI/UX dicocokkan lewat `KtpName`; teks dinamis kartu disembunyikan bila ada gambar. |
+| Cutscene | `CutsceneCanvas/Root/CaptionStrip` (gradien `UI_GradientBawah` di belakang caption). |
+| Ending | **`FX_EndingSequence`** (judul → rekap → tombol; tombol `BtnRestart` perlu `CanvasGroup`) + teks `EndingRoot/Stats`. |
+
+**Jangan dibawa ke Main:** `FxTestRaiser`, `CUT_Mock` (khusus sandbox).
+
+## 3. Event → efek/audio
 
 | Event | Yang terjadi |
 |---|---|
-| `NightStarted` | Fade dari hitam; ambience (jangkrik, kipas, dengung lampu) fade in; radio mulai (malam 3 ambience 80%) |
-| `CustomerArrived` / `CustomerAnswered` | Suara gibberish selama kalimat, pitch = `VoicePitch`; ambience turun ke 50% selama bicara |
-| `CustomerInspected` | KTP: bunyi kartu (diam bila `HasKTP` false). HP: bunyi kartu |
-| `DecisionMade` | Layani: kantong plastik (Price 0 → bunyi tolak). Tolak: bunyi tolak + camera shake. Voice berhenti |
+| `NightStarted` | Fade dari hitam; ambience (jangkrik 0.25, kipas 0.4, dengung 0.025) fade in, sama di semua malam; radio mulai |
+| `CustomerArrived` | Siluet berjalan dari kiri/kanan (acak) → menghadap depan → berganti ke pembeli; voice gibberish selama kalimat (pitch = `VoicePitch`); ambience turun 50% selama bicara |
+| `CustomerAnswered` | Voice gibberish; ambience turun 50% |
+| `CustomerInspected` | KTP: bunyi kartu (diam bila tidak punya KTP), kartu bergambar bila ada. HP: bunyi kartu |
+| `DecisionMade` | Layani: kantong plastik (Price 0 → bunyi tolak). Tolak: bunyi tolak + camera shake. Pembeli memudar ke siluet lalu berjalan keluar (ditolak = lebih cepat). Voice berhenti |
+| `CustomerLeftImpatient` | Pembeli pergi cepat; voice berhenti |
+| `MoneyChanged` | Panel uang membal + "+Rp X" melayang (tanpa bunyi) |
+| (Patience < 30%) | Bar kesabaran berdenyut merah |
 | `ShiftEnded` | Layar dip singkat; radio fade out; jingle rekap |
-| `CutsceneStarted` | Fade dari hitam → tahan → ke hitam sebelum `Duration` habis; snapshot Cutscene (musik −10 dB, ambience −20 dB); stinger (`Stinger` atau cadangan bila `IsBad`) |
-| `CutsceneEnded` | Snapshot kembali Default (jeda 0.1 dtk agar cutscene berurutan tidak naik-turun) |
-| `GameEnded` | Fade dari hitam; ambience & radio fade out; musik ending sesuai `EndingId` |
+| `CutsceneStarted` | Fade dari hitam → tahan → ke hitam sebelum `Duration` habis; snapshot Cutscene (musik −10 dB, ambience −20 dB); stinger 50% (`Stinger` atau cadangan bila `IsBad`) |
+| `CutsceneEnded` | Snapshot kembali Default (jeda 0.1 dtk) |
+| `GameEnded` | Fade dari hitam; ambience & radio fade out; musik ending; judul → rekap → tombol muncul bertahap |
 
-## 3. Data yang perlu diisi (Programmer / UI-UX)
+Mixer `MIX_Main`: grup Voice **+6 dB** di kedua snapshot (klip voice pelan).
 
-**Cutscene = satu ilustrasi penuh + fade.** Isi `Background`, biarkan `Character` kosong.
+## 4. Data yang sudah diubah / perlu diisi
+
+**Sudah diubah (aset bersama, berlaku juga di Main):**
+- Nama mengikuti gambar KTP UI/UX: **Pak Darto → Pak Hartono** (Hartono Rian), **Bu Darto → Bu Clarisa** (Clarisa Risa),
+  Pak RT = Iyan Suharjo, Ojol = Nugraha Riady, Mahasiswa = Mamat Yunus. Dialog Pak RT dan caption cutscene ikut.
+  ID internal (`CUS_PakDarto_*`, `CUS_BuDarto_*`) tidak diganti.
+- `CUT_AnakMerokok` dan `CUT_GajiHabis` sudah diberi ilustrasi.
+
+**Belum:**
 
 | `Data/Cutscenes` | Dipicu oleh | Ilustrasi |
 |---|---|---|
@@ -40,18 +80,22 @@ Cukup taruh prefab di `Main.unity`, tidak perlu memanggil apa pun dari kode.
 | `CUT_GagalTurnamen` | Tolak `CUS_Mahasiswa_M2` (malam 2) | belum ada |
 | `CUT_AnakMerokokTeman` | Layani `CUS_AnakSD_M3` (malam 3) | belum ada |
 
-Ilustrasi baru dari artist: **2064×1152** (4× dari 516×288), nama `CUT_NamaCutscene.png`, taruh di `Art/Cutscenes`.
+Ilustrasi baru: **2064×1152**, nama `CUT_NamaCutscene.png`, di `Art/Cutscenes` (Sprite, Bilinear, Max Size 4096).
 
-**`VoicePitch`** di setiap `CustomerData` masih 1. Saran: anak 1.3, ibu 1.1, bapak 0.85.
+- **KTP Remaja** (`CUS_Remaja_M2`, 16 th) belum diubah: gambar KTP Orang4 (Arifin, lahir 2007 = 19 th) bentrok dengan cerita.
+- **`Expressions`** pembeli (curiga, marah) masih kosong.
 
-## 4. Keputusan yang perlu diketahui tim
+## 5. Keputusan yang perlu diketahui tim
 
-- **Motor lewat** (GDD) sengaja ditiadakan dari ambience.
-- **Tween zoom/parallax cutscene** (AGENTSTA §6.3) dibatalkan: ilustrasi pixel art cukup fade in/out.
-- **Bunyi laci uang** tidak dipakai lagi saat Layani; cocok sebagai `Stinger` cutscene baik bertema uang.
+- **Motor lewat** (GDD) ditiadakan dari ambience.
+- **Tween zoom/parallax cutscene** dibatalkan: ilustrasi cukup fade in/out.
+- **Bunyi laci uang** tidak dipakai saat Layani.
+- **2D Renderer** hanya dipakai kamera yang memilih Renderer index 1; renderer default tetap Universal.
+  GPU Resident Drawer di `PC_RPAsset` dimatikan (tidak ada MeshRenderer).
+- **WebGL:** decompression fallback aktif (Brotli tetap jalan di itch.io), kanvas 1280×720.
 
-## 5. Masih menunggu
+## 6. Masih menunggu
 
-- **Musik** (radio dangdut, jingle rekap, 3 musik ending): slot di `AUD_Music` masih kosong; aman, tidak error.
-- **Lighting 2D + `LightFlicker`, Pixel Perfect Camera:** butuh 2D Renderer; perlu persetujuan Programmer.
-- **Paket `com.unity.2d.sprite`** sudah ada di `manifest.json` lokal Tech Art, belum di-commit; menunggu persetujuan.
+- **Musik** (radio dangdut, jingle rekap, 3 musik ending): slot di `AUD_Music` kosong; aman, tidak error.
+- **Font** UI/UX (teks game masih LiberationSans).
+- **Paket `com.unity.2d.sprite`** ada di `manifest.json` lokal Tech Art, belum di-commit.

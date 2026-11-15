@@ -16,6 +16,8 @@
 /[Oo]bj/
 /[Bb]uild/
 /[Bb]uilds/
+# Sisa build WebGL (plugin Burst) di akar proyek; bukan Assets/Data
+/Data/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 *.log
