@@ -1,0 +1,330 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &832950847683736804
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2567685393029499925}
+  - component: {fileID: 3487417851983455603}
+  m_Layer: 0
+  m_Name: AUD_Cutscene
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2567685393029499925
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 832950847683736804}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 692126127799169401}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3487417851983455603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 832950847683736804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76a73ad905828064994f27fdf34a20aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WarungMadura.Audio::WarungMadura.Audio.CutsceneAudio
+  _audio: {fileID: 8635387739126079080}
+  _default: {fileID: 24500006, guid: 3039c6e69c5aef6499b9eb54dca0d6b2, type: 2}
+  _cutscene: {fileID: -2701587965300282085, guid: 3039c6e69c5aef6499b9eb54dca0d6b2, type: 2}
+  _badStinger: {fileID: 8300000, guid: f7d613e60efb7ed498defe16d70fcfe0, type: 3}
+  _goodStinger: {fileID: 0}
+  _stingerVolume: 1
+  _toCutscene: 0.4
+  _toDefault: 0.8
+  _releaseDelay: 0.1
+--- !u!1 &1684459394600753175
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5986161445574023868}
+  - component: {fileID: 8635387739126079080}
+  - component: {fileID: 5437959744754364859}
+  m_Layer: 0
+  m_Name: AUD_Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5986161445574023868
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1684459394600753175}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 692126127799169401}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8635387739126079080
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1684459394600753175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 728315d2b090d274fb228c91d4b99068, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WarungMadura.Audio::WarungMadura.Audio.AudioManager
+  _sfxGroup: {fileID: 5134476533506693380, guid: 3039c6e69c5aef6499b9eb54dca0d6b2, type: 2}
+  _sfxVoices: 6
+--- !u!114 &5437959744754364859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1684459394600753175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63b042bee54e1204ba037bd604e8e9a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WarungMadura.Audio::WarungMadura.Audio.GameplaySfx
+  _audio: {fileID: 8635387739126079080}
+  _plasticBag: {fileID: 8300000, guid: de40d459d3dccd24b88c8fe183a3f516, type: 3}
+  _refuse: {fileID: 8300000, guid: de9e7eeda8d3c204692c8f99cedca753, type: 3}
+  _ktpShow: {fileID: 8300000, guid: feaef39a71528fb45bf7cf098118b437, type: 3}
+  _ktpMissing: {fileID: 0}
+  _phoneShow: {fileID: 8300000, guid: feaef39a71528fb45bf7cf098118b437, type: 3}
+  _phoneAppOpen: {fileID: 0}
+  _customerLeft: {fileID: 0}
+  _pitchJitter: 0.05
+  _volume: 1
+--- !u!1 &1965135395582684258
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2007230430405528708}
+  - component: {fileID: 2692733260139403735}
+  m_Layer: 0
+  m_Name: AUD_Music
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2007230430405528708
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1965135395582684258}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 692126127799169401}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2692733260139403735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1965135395582684258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7aca8a629be011a40ab9b28b096630d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WarungMadura.Audio::WarungMadura.Audio.MusicPlayer
+  _musicGroup: {fileID: -6997762965036435121, guid: 3039c6e69c5aef6499b9eb54dca0d6b2, type: 2}
+  _radio: {fileID: 0}
+  _radioVolume: 0.6
+  _radioFadeIn: 1.5
+  _radioFadeOut: 0.6
+  _recapJingle: {fileID: 0}
+  _jingleVolume: 0.9
+  _endings:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  _endingVolume: 0.9
+--- !u!1 &5158499432819773859
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5537921502483263114}
+  - component: {fileID: 2285692594929166547}
+  m_Layer: 0
+  m_Name: AMB_Ambience
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5537921502483263114
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5158499432819773859}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 692126127799169401}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2285692594929166547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5158499432819773859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1143f367cebd689449f0db8e84de68e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WarungMadura.Audio::WarungMadura.Audio.AmbienceSwitcher
+  _ambienceGroup: {fileID: -2241492229055284952, guid: 3039c6e69c5aef6499b9eb54dca0d6b2, type: 2}
+  _loops:
+  - Clip: {fileID: 8300000, guid: 0684ac15816e95d4c8501269b6e2f842, type: 3}
+    Volume: 0.5
+  - Clip: {fileID: 8300000, guid: 0f061bdea219f234b9a1fdd0a88742f6, type: 3}
+    Volume: 0.8
+  - Clip: {fileID: 8300000, guid: 842f49c1f79486b40a3d903e3cda8d45, type: 3}
+    Volume: 0.05
+  _nightVolume:
+  - 1
+  - 1
+  - 0.8
+  _fadeIn: 2
+  _fadeOut: 1.5
+  _duckLevel: 0.5
+  _duckDown: 0.15
+  _duckUp: 0.5
+--- !u!1 &6607877340180169191
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 692126127799169401}
+  m_Layer: 0
+  m_Name: AUD_AudioRig
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &692126127799169401
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6607877340180169191}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5986161445574023868}
+  - {fileID: 5537921502483263114}
+  - {fileID: 2567685393029499925}
+  - {fileID: 2007230430405528708}
+  - {fileID: 5559565449321611392}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7354018222179176949
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5559565449321611392}
+  - component: {fileID: 1405143218097806131}
+  m_Layer: 0
+  m_Name: AUD_Voice
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5559565449321611392
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7354018222179176949}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 692126127799169401}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1405143218097806131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7354018222179176949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 499acac51cd67114cba9534c76c951db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WarungMadura.Audio::WarungMadura.Audio.VoiceBabble
+  _voiceGroup: {fileID: 8700874160632121892, guid: 3039c6e69c5aef6499b9eb54dca0d6b2, type: 2}
+  _babble: {fileID: 8300000, guid: 1340e9a73fa8f454b9aaf9d513e7ad9c, type: 3}
+  _volume: 1
+  _ambience: {fileID: 2285692594929166547}
+  _pitchJitter: 0.05
+  _secondsPerLetter: 0.05
+  _minDuration: 0.4
+  _maxDuration: 3
+  _fadeOut: 0.08
