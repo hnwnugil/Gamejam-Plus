@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1d77d0c8d7c5d0cfb0f8ff23ec6e4cf, type: 3}
+  m_Name: NGT_03
+  m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.NightData
+  NightNumber: 3
+  DateText: "17 November 2026"
+  Customers:
+  - {fileID: 11400000, guid: e1bcb369358d3605ac222866e4a1858d, type: 2}
+  - {fileID: 11400000, guid: 736b7a8b25f1f2a54c6fd4acb2285bc0, type: 2}
+  - {fileID: 11400000, guid: 279a62e752c87cc5e8fff485266e5992, type: 2}
+  - {fileID: 11400000, guid: 302c64b2add762c5774c8b281371be03, type: 2}
+  - {fileID: 11400000, guid: fd2efc5a13d0be26361cd3939c5ab3d1, type: 2}
+  - {fileID: 11400000, guid: 20086fc616f78fca39e561c393cf941a, type: 2}
+  - {fileID: 11400000, guid: 048a3570ba9d9126b42ec3d9c35ca290, type: 2}
+  - {fileID: 11400000, guid: ee8d6066bc3189d9cc709310666c7080, type: 2}
+  - {fileID: 11400000, guid: baa96b37928e9b05f96b53bd831a47a3, type: 2}
+  - {fileID: 11400000, guid: dd974f1881cc5377ce66b7a91f14888e, type: 2}
+  - {fileID: 11400000, guid: d82eebcf093aa8446ec1b9d64b9d7707, type: 2}
+  - {fileID: 11400000, guid: a76537d8e0c7d9608700843f08937935, type: 2}
+  - {fileID: 11400000, guid: b83ee96da82c89354bb684eeafb09fc6, type: 2}
+  - {fileID: 11400000, guid: cd78a22edd33fb3ae06779db165f0b19, type: 2}
+  - {fileID: 11400000, guid: 56e70f202f4394facbc421c7beecf77f, type: 2}
+  - {fileID: 11400000, guid: 155d591b7ef691f833b7f99fc7d067e5, type: 2}
+  - {fileID: 11400000, guid: 14c6e153bd50bb471dc3b53c43ce1e96, type: 2}
+  - {fileID: 11400000, guid: 8ba9d4a64b84ef65c5d24293ee488ee9, type: 2}
+  - {fileID: 11400000, guid: 8989a1f31e135f5b8d88e0ac855ebb0e, type: 2}
+  DepositTarget: 100000

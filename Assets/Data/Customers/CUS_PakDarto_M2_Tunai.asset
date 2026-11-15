@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89214d7b66a1d517ea54bb682768f1cc, type: 3}
+  m_Name: CUS_PakDarto_M2_Tunai
+  m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.CustomerData
+  Id: CUS_PakDarto_M2_Tunai
+  Body: {fileID: 21300000, guid: 4ba21efba35268c44bdcc390092e6b98, type: 3}
+  Head: {fileID: 0}
+  Outfit: {fileID: 0}
+  Expressions: []
+  RequestText: "Cak, beras dua kilo sama minyak. Bayar tunai. Yang kemarin... lupakan saja, ya."
+  Price: 45000
+  HasKTP: 1
+  KtpAge: 41
+  KtpName: "Darto"
+  KtpBirth: "Sampang, 23-01-1985"
+  KtpAddress: "Gang Belakang RT 03 RW 02"
+  KtpPhoto: {fileID: 0}
+  Uniform: 0
+  PhoneScreen: {fileID: 0}
+  PhoneIsGambling: 0
+  PhoneApps: []
+  Dialogue: []
+  CorrectDecision: 0
+  CutsceneOnServe: {fileID: 0}
+  CutsceneOnRefuse: {fileID: 0}
+  FlagsOnServe: []
+  FlagsOnRefuse: []
+  RequiredFlags: []
+  ForbiddenFlags:
+  - topup_judol
+  ServeLine: ""
+  RefuseLine: ""
+  VoicePitch: 0.85

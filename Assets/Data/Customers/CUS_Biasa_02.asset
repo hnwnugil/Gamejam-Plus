@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89214d7b66a1d517ea54bb682768f1cc, type: 3}
+  m_Name: CUS_Biasa_02
+  m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.CustomerData
+  Id: CUS_Biasa_02
+  Body: {fileID: 21300000, guid: 2dd16e5be43926347927570cbe191f10, type: 3}
+  Head: {fileID: 0}
+  Outfit: {fileID: 0}
+  Expressions: []
+  RequestText: "Es teh dua, dibungkus, Cak."
+  Price: 6000
+  HasKTP: 0
+  KtpAge: 0
+  KtpName: 
+  KtpBirth: 
+  KtpAddress: 
+  KtpPhoto: {fileID: 0}
+  Uniform: 0
+  PhoneScreen: {fileID: 0}
+  PhoneIsGambling: 0
+  PhoneApps: []
+  Dialogue: []
+  CorrectDecision: 0
+  CutsceneOnServe: {fileID: 0}
+  CutsceneOnRefuse: {fileID: 0}
+  FlagsOnServe: []
+  FlagsOnRefuse: []
+  RequiredFlags: []
+  ForbiddenFlags: []
+  ServeLine: ""
+  RefuseLine: ""
+  VoicePitch: 1

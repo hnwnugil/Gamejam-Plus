@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89214d7b66a1d517ea54bb682768f1cc, type: 3}
+  m_Name: CUS_IbuRemaja_M3
+  m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.CustomerData
+  Id: CUS_IbuRemaja_M3
+  Body: {fileID: 21300000, guid: 757e1c6723d778a42b2e156ec036481a, type: 3}
+  Head: {fileID: 0}
+  Outfit: {fileID: 0}
+  Expressions: []
+  RequestText: "Sampeyan yang jual rokok ke anak saya?! Umurnya baru enam belas!"
+  Price: 0
+  HasKTP: 1
+  KtpAge: 43
+  KtpName: "Nur Aini"
+  KtpBirth: "Sumenep, 30-03-1983"
+  KtpAddress: "Gang Kenanga RT 01 RW 02"
+  KtpPhoto: {fileID: 0}
+  Uniform: 0
+  PhoneScreen: {fileID: 0}
+  PhoneIsGambling: 0
+  PhoneApps: []
+  Dialogue:
+  - Id: root
+    CustomerLine: ""
+    Choices:
+    - PlayerLine: "Dia bilang umurnya delapan belas, Bu."
+      NextNodeId: a
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Maaf, Bu, saya salah."
+      NextNodeId: b
+      Requires: 0
+      Inspects: 0
+  - Id: a
+    CustomerLine: "Anak kecil kok dipercaya! KTP-nya nggak dicek?"
+    Choices:
+    - PlayerLine: "Nggak saya cek, Bu. Saya salah."
+      NextNodeId: a1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Bukan urusan saya, Bu."
+      NextNodeId: a2
+      Requires: 0
+      Inspects: 0
+  - Id: a1
+    CustomerLine: "Ya sudah. Lain kali minta KTP. Sekali lagi, saya lapor ke juragan."
+    Choices: []
+  - Id: a2
+    CustomerLine: "Bukan urusan? Lihat saja nanti!"
+    Choices: []
+  - Id: b
+    CustomerLine: "Maaf saja nggak cukup. Anak saya sekarang ketagihan."
+    Choices:
+    - PlayerLine: "Saya janji nggak jual lagi, Bu."
+      NextNodeId: b1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Saya bisa bantu apa, Bu?"
+      NextNodeId: b2
+      Requires: 0
+      Inspects: 0
+  - Id: b1
+    CustomerLine: "Saya pegang janjinya, ya."
+    Choices: []
+  - Id: b2
+    CustomerLine: "Kalau dia datang lagi, suruh pulang."
+    Choices: []
+  CorrectDecision: 0
+  CutsceneOnServe: {fileID: 0}
+  CutsceneOnRefuse: {fileID: 0}
+  FlagsOnServe: []
+  FlagsOnRefuse: []
+  RequiredFlags:
+  - rokok_remaja
+  ForbiddenFlags: []
+  ServeLine: ""
+  RefuseLine: ""
+  VoicePitch: 1

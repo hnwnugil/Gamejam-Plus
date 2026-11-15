@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89214d7b66a1d517ea54bb682768f1cc, type: 3}
+  m_Name: CUS_PakRT_M1
+  m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.CustomerData
+  Id: CUS_PakRT_M1
+  Body: {fileID: 21300000, guid: 6e858777cd320c04da5a92d7f58d126e, type: 3}
+  Head: {fileID: 0}
+  Outfit: {fileID: 0}
+  Expressions: []
+  RequestText: "Malam, Cak. Kopi hitam satu, gulanya sedikit. Penjaga baru, ya?"
+  Price: 5000
+  HasKTP: 1
+  KtpAge: 58
+  KtpName: "Mohammad Hasan"
+  KtpBirth: "Sumenep, 17-08-1968"
+  KtpAddress: "Gang Melati RT 03 RW 02"
+  KtpPhoto: {fileID: 0}
+  Uniform: 0
+  PhoneScreen: {fileID: 0}
+  PhoneIsGambling: 0
+  PhoneApps: []
+  Dialogue:
+  - Id: root
+    CustomerLine: ""
+    Choices:
+    - PlayerLine: "Iya, Pak. Baru malam ini."
+      NextNodeId: a
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Kopinya lima ribu, Pak."
+      NextNodeId: b
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Bapak siapa, ya?"
+      NextNodeId: c
+      Requires: 0
+      Inspects: 0
+  - Id: a
+    CustomerLine: "Juragan titip pesan: jangan asal jual. Warung ini sudah kayak rumah kedua warga."
+    Choices:
+    - PlayerLine: "Maksudnya gimana, Pak?"
+      NextNodeId: a1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Siap, Pak. Saya hati-hati."
+      NextNodeId: a2
+      Requires: 0
+      Inspects: 0
+  - Id: a1
+    CustomerLine: "Anak sekolah jangan dikasih rokok. Kalau ragu, minta KTP-nya."
+    Choices: []
+  - Id: a2
+    CustomerLine: "Bagus. Kalau ada yang top-up aneh-aneh, lihat HP-nya dulu."
+    Choices: []
+  - Id: b
+    CustomerLine: "Langsung dagang, ya. Nih, uang pas."
+    Choices:
+    - PlayerLine: "Ada kabar apa di kampung, Pak?"
+      NextNodeId: b1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Terima kasih, Pak."
+      NextNodeId: b2
+      Requires: 0
+      Inspects: 0
+  - Id: b1
+    CustomerLine: "Lagi ramai judi online. Banyak bapak-bapak gajinya habis. Hati-hati kalau ada yang top-up."
+    Choices: []
+  - Id: b2
+    CustomerLine: "Sama-sama. Kalau ada apa-apa, saya di pos ronda."
+    Choices: []
+  - Id: c
+    CustomerLine: "Saya Pak RT sini. Tiap malam ngopi di sini sebelum ronda."
+    Choices:
+    - PlayerLine: "Wah, langganan berarti."
+      NextNodeId: c1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Ronda sampai jam berapa, Pak?"
+      NextNodeId: c2
+      Requires: 0
+      Inspects: 0
+  - Id: c1
+    CustomerLine: "Langganan sekaligus pengawas, hehe. Warung ini harus bersih dari yang aneh-aneh."
+    Choices: []
+  - Id: c2
+    CustomerLine: "Sampai subuh. Kalau ada anak kecil keluyuran malam, suruh pulang."
+    Choices: []
+  CorrectDecision: 0
+  CutsceneOnServe: {fileID: 0}
+  CutsceneOnRefuse: {fileID: 0}
+  FlagsOnServe: []
+  FlagsOnRefuse: []
+  RequiredFlags: []
+  ForbiddenFlags: []
+  ServeLine: "Suwun, Cak. Semangat jaga malam pertama."
+  RefuseLine: "Lho, kopi saja ditolak? Ya sudah, saya ngopi di pos."
+  VoicePitch: 1

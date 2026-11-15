@@ -19,9 +19,17 @@ namespace WarungMadura.Gameplay.Customers
             while (_index < _list.Length)
             {
                 var c = _list[_index++];
-                if (c != null && HasAll(flags, c.RequiredFlags)) return c;
+                if (c != null && HasAll(flags, c.RequiredFlags) && !HasAny(flags, c.ForbiddenFlags)) return c;
             }
             return null;
+        }
+
+        private static bool HasAny(ICollection<string> flags, string[] forbidden)
+        {
+            if (forbidden == null) return false;
+            foreach (var f in forbidden)
+                if (!string.IsNullOrEmpty(f) && flags.Contains(f)) return true;
+            return false;
         }
 
         private static bool HasAll(ICollection<string> flags, string[] required)

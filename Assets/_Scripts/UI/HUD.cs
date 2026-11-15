@@ -37,6 +37,7 @@ namespace WarungMadura.UI
             GameEvents.CustomerInspected += OnInspected;
             GameEvents.DecisionMade += OnDecision;
             GameEvents.CustomerLeftImpatient += OnLeft;
+            GameEvents.ShiftEnded += OnShiftEnded;
         }
 
         private void OnDisable()
@@ -47,6 +48,7 @@ namespace WarungMadura.UI
             GameEvents.CustomerInspected -= OnInspected;
             GameEvents.DecisionMade -= OnDecision;
             GameEvents.CustomerLeftImpatient -= OnLeft;
+            GameEvents.ShiftEnded -= OnShiftEnded;
         }
 
         private void Update()
@@ -56,7 +58,17 @@ namespace WarungMadura.UI
 
         private void OnNightStarted(int night) => _nightNumber.text = night.ToString();
         private void OnMoneyChanged(int money) => _money.text = MoneyText.Format(money);
-        private void OnDecision(CustomerData c, Decision d) => ShowCustomer(null);
+        private void OnShiftEnded() => _requestRoot.SetActive(false);
+
+        // Ucapan reaksi tetap tampil selama jeda CustomerGapSeconds, sampai pembeli berikutnya datang.
+        private void OnDecision(CustomerData c, Decision d)
+        {
+            ShowCustomer(null);
+            string line = d == Decision.Serve ? c.ServeLine : c.RefuseLine;
+            if (string.IsNullOrEmpty(line)) return;
+            _request.text = line;
+            _requestRoot.SetActive(true);
+        }
         private void OnLeft(CustomerData c) => ShowCustomer(null);
 
         private void OnInspected(CustomerData c, InspectTool tool)
@@ -71,7 +83,7 @@ namespace WarungMadura.UI
             _serve.interactable = _refuse.interactable = _ktp.interactable = has;
             _phone.interactable = has && c.PhoneScreen != null;   // HP hanya untuk top-up
             _requestRoot.SetActive(has);
-            _patienceRoot.SetActive(has && _config.PatienceSeconds > 0f);
+            _patienceRoot.SetActive(has && c.HasPatienceTimer && _config.PatienceSeconds > 0f);
             if (has) _request.text = c.RequestText;
         }
     }

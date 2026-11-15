@@ -81,6 +81,9 @@ namespace WarungMadura.Gameplay.Flow
             if (answer == null) return;
             _patience.Spend(_config.AskPatienceCost);
             GameEvents.RaiseCustomerAnswered(Current, answer);
+            // Setelah jawaban, supaya urutannya: pembeli menjawab → kartu muncul.
+            if (choice.Inspects != DialogueInspect.None)
+                Inspect(choice.Inspects == DialogueInspect.KTP ? InspectTool.KTP : InspectTool.Phone);
         }
 
         public void OpenPhoneApp(PhoneApp app)
@@ -153,7 +156,7 @@ namespace WarungMadura.Gameplay.Flow
                 return;
             }
             Current = c;
-            _patience.Start(_config.PatienceSeconds);
+            _patience.Start(c.HasPatienceTimer ? _config.PatienceSeconds : 0f);   // 0 = sabar tanpa batas
             _inspection.Reset();
             _dialogue.Start(c);
             GameEvents.RaiseCustomerArrived(c);
