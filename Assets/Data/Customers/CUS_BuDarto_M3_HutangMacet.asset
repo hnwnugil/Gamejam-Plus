@@ -17,13 +17,14 @@ MonoBehaviour:
   Head: {fileID: 0}
   Outfit: {fileID: 0}
   Expressions: []
-  RequestText: "Cak, lihat suami saya? Gajinya habis lagi... hutang saya belum bisa bayar. Maaf."
+  RequestText: Cak, lihat suami saya? Gajinya habis lagi... hutang saya belum bisa bayar. Maaf.
   Price: 0
+  HasPatienceTimer: 0
   HasKTP: 1
-  KtpAge: 36
-  KtpName: "Sumiati"
-  KtpBirth: "Pamekasan, 02-09-1990"
-  KtpAddress: "Gang Belakang RT 03 RW 02"
+  KtpAge: 24
+  KtpName: Clarisa Risa
+  KtpBirth: 5-02-2002
+  KtpAddress: Jl. Melati No 12
   KtpPhoto: {fileID: 0}
   Uniform: 0
   PhoneScreen: {fileID: 0}
@@ -39,6 +40,6 @@ MonoBehaviour:
   - ibu_dihutangi
   ForbiddenFlags:
   - judol_ditolak
-  ServeLine: ""
-  RefuseLine: ""
+  ServeLine: 
+  RefuseLine: 
   VoicePitch: 1

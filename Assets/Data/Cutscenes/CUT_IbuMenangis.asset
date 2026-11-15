@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.CutsceneData
   Background: {fileID: 0}
   Character: {fileID: 0}
-  Caption: "Malam itu Bu Darto pulang dengan tangan kosong. Anaknya yang kecil tertidur sambil menangis kelaparan."
+  Caption: Malam itu Bu Clarisa pulang dengan tangan kosong. Anaknya yang kecil tertidur sambil menangis kelaparan.
   Duration: 3
   IsBad: 1
   Stinger: {fileID: 0}

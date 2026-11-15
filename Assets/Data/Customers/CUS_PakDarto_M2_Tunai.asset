@@ -17,13 +17,14 @@ MonoBehaviour:
   Head: {fileID: 0}
   Outfit: {fileID: 0}
   Expressions: []
-  RequestText: "Cak, beras dua kilo sama minyak. Bayar tunai. Yang kemarin... lupakan saja, ya."
+  RequestText: Cak, beras dua kilo sama minyak. Bayar tunai. Yang kemarin... lupakan saja, ya.
   Price: 45000
+  HasPatienceTimer: 0
   HasKTP: 1
-  KtpAge: 41
-  KtpName: "Darto"
-  KtpBirth: "Sampang, 23-01-1985"
-  KtpAddress: "Gang Belakang RT 03 RW 02"
+  KtpAge: 23
+  KtpName: Hartono Rian
+  KtpBirth: 26-07-2003
+  KtpAddress: Jl. Mekar No 2
   KtpPhoto: {fileID: 0}
   Uniform: 0
   PhoneScreen: {fileID: 0}
@@ -38,6 +39,6 @@ MonoBehaviour:
   RequiredFlags: []
   ForbiddenFlags:
   - topup_judol
-  ServeLine: ""
-  RefuseLine: ""
+  ServeLine: 
+  RefuseLine: 
   VoicePitch: 0.85

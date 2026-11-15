@@ -17,100 +17,104 @@ MonoBehaviour:
   Head: {fileID: 0}
   Outfit: {fileID: 0}
   Expressions: []
-  RequestText: "Cak, top-up sepuluh ribu, ya. Buat game."
+  RequestText: Cak, top-up sepuluh ribu, ya. Buat game.
   Price: 10000
   HasPatienceTimer: 1
   HasKTP: 1
-  KtpAge: 20
-  KtpName: "Dimas Prasetyo"
-  KtpBirth: "Sumenep, 14-06-2006"
-  KtpAddress: "Kos Putra Pak Haji, Jl. Kampus 7"
+  KtpAge: 23
+  KtpName: Mamat Yunus
+  KtpBirth: 15-12-2003
+  KtpAddress: Jl. Mawar No 15
   KtpPhoto: {fileID: 0}
   Uniform: 0
   PhoneScreen: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
   PhoneIsGambling: 0
   PhoneApps:
-  - Label: "Dompet"
+  - Label: Dompet
     Icon: {fileID: 0}
     Screen: {fileID: 0}
-    ScreenText: "Saldo: Rp 4.500"
+    ScreenText: 'Saldo: Rp 4.500'
     IsSuspicious: 0
-  - Label: "Chat"
+  - Label: Chat
     Icon: {fileID: 0}
     Screen: {fileID: 0}
-    ScreenText: "Grup Kos: Turnamen jam 9 ya, jangan telat!"
+    ScreenText: 'Grup Kos: Turnamen jam 9 ya, jangan telat!'
     IsSuspicious: 0
-  - Label: "Game"
+  - Label: Game
     Icon: {fileID: 0}
     Screen: {fileID: 0}
-    ScreenText: "TEMBAK JITU MOBILE\nTurnamen Antarkampus, malam ini\nRank: Master"
+    ScreenText: 'TEMBAK JITU MOBILE
+
+      Turnamen Antarkampus, malam ini
+
+      Rank: Master'
     IsSuspicious: 0
   Dialogue:
   - Id: root
-    CustomerLine: ""
+    CustomerLine: 
     Choices:
-    - PlayerLine: "Game apa, Mas?"
+    - PlayerLine: Game apa, Mas?
       NextNodeId: a
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Lihat HP-nya dulu, Mas."
+    - PlayerLine: Lihat HP-nya dulu, Mas.
       NextNodeId: b
       Requires: 0
       Inspects: 2
-    - PlayerLine: "Top-up terus, kuliahnya gimana?"
+    - PlayerLine: Top-up terus, kuliahnya gimana?
       NextNodeId: c
       Requires: 0
       Inspects: 0
   - Id: a
-    CustomerLine: "Game tembak-tembakan, Cak. Malam ini ada turnamen antarkampus."
+    CustomerLine: Game tembak-tembakan, Cak. Malam ini ada turnamen antarkampus.
     Choices:
-    - PlayerLine: "Boleh lihat HP-nya?"
+    - PlayerLine: Boleh lihat HP-nya?
       NextNodeId: a1
       Requires: 0
       Inspects: 2
-    - PlayerLine: "Hadiah turnamennya apa?"
+    - PlayerLine: Hadiah turnamennya apa?
       NextNodeId: a2
       Requires: 0
       Inspects: 0
   - Id: a1
-    CustomerLine: "Nih, Cak. Lihat, rank-ku sudah tinggi."
+    CustomerLine: Nih, Cak. Lihat, rank-ku sudah tinggi.
     Choices: []
   - Id: a2
-    CustomerLine: "Lumayan, Cak. Cukup buat bayar kos bulan ini."
+    CustomerLine: Lumayan, Cak. Cukup buat bayar kos bulan ini.
     Choices: []
   - Id: b
-    CustomerLine: "Lho, kok dicek? Memangnya kenapa?"
+    CustomerLine: Lho, kok dicek? Memangnya kenapa?
     Choices:
-    - PlayerLine: "Banyak yang top-up buat judi, Mas."
+    - PlayerLine: Banyak yang top-up buat judi, Mas.
       NextNodeId: b1
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Prosedur, Mas."
+    - PlayerLine: Prosedur, Mas.
       NextNodeId: b2
       Requires: 0
       Inspects: 0
   - Id: b1
-    CustomerLine: "Oh... wajar sih dicek. Tapi ini beneran game, kok."
+    CustomerLine: Oh... wajar sih dicek. Tapi ini beneran game, kok.
     Choices: []
   - Id: b2
-    CustomerLine: "Oke, oke. Cepat, ya, lima belas menit lagi mulai."
+    CustomerLine: Oke, oke. Cepat, ya, lima belas menit lagi mulai.
     Choices: []
   - Id: c
-    CustomerLine: "Hehe, kuliah jalan, Cak. Ini juga buat cari uang."
+    CustomerLine: Hehe, kuliah jalan, Cak. Ini juga buat cari uang.
     Choices:
-    - PlayerLine: "Cari uang dari game?"
+    - PlayerLine: Cari uang dari game?
       NextNodeId: c1
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Saya curiga ini judi."
+    - PlayerLine: Saya curiga ini judi.
       NextNodeId: c2
       Requires: 0
       Inspects: 0
   - Id: c1
-    CustomerLine: "Iya, juara satu dapat lima ratus ribu."
+    CustomerLine: Iya, juara satu dapat lima ratus ribu.
     Choices: []
   - Id: c2
-    CustomerLine: "Hah? Bukan, Cak! Lihat saja HP-ku!"
+    CustomerLine: Hah? Bukan, Cak! Lihat saja HP-ku!
     Choices: []
   CorrectDecision: 0
   CutsceneOnServe: {fileID: 0}
@@ -121,6 +125,6 @@ MonoBehaviour:
   - mahasiswa_ditolak
   RequiredFlags: []
   ForbiddenFlags: []
-  ServeLine: "Makasih, Cak! Doakan menang, ya!"
-  RefuseLine: "Serius? Ini cuma game, Cak..."
+  ServeLine: Makasih, Cak! Doakan menang, ya!
+  RefuseLine: Serius? Ini cuma game, Cak...
   VoicePitch: 1

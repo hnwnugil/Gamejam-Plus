@@ -17,13 +17,14 @@ MonoBehaviour:
   Head: {fileID: 0}
   Outfit: {fileID: 0}
   Expressions: []
-  RequestText: "Cak... beras sekilo. Ngutang dulu, ya. Gaji... habis."
+  RequestText: Cak... beras sekilo. Ngutang dulu, ya. Gaji... habis.
   Price: 0
+  HasPatienceTimer: 0
   HasKTP: 1
-  KtpAge: 41
-  KtpName: "Darto"
-  KtpBirth: "Sampang, 23-01-1985"
-  KtpAddress: "Gang Belakang RT 03 RW 02"
+  KtpAge: 23
+  KtpName: Hartono Rian
+  KtpBirth: 26-07-2003
+  KtpAddress: Jl. Mekar No 2
   KtpPhoto: {fileID: 0}
   Uniform: 0
   PhoneScreen: {fileID: 0}
@@ -31,21 +32,21 @@ MonoBehaviour:
   PhoneApps: []
   Dialogue:
   - Id: root
-    CustomerLine: ""
+    CustomerLine: 
     Choices:
-    - PlayerLine: "Habis buat apa, Pak?"
+    - PlayerLine: Habis buat apa, Pak?
       NextNodeId: a
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Istri Bapak juga ngutang kemarin."
+    - PlayerLine: Istri Bapak juga ngutang kemarin.
       NextNodeId: b
       Requires: 0
       Inspects: 0
   - Id: a
-    CustomerLine: "Jangan tanya. Pokoknya habis."
+    CustomerLine: Jangan tanya. Pokoknya habis.
     Choices: []
   - Id: b
-    CustomerLine: "...Saya tahu. Makanya saya malu ke sini."
+    CustomerLine: ...Saya tahu. Makanya saya malu ke sini.
     Choices: []
   CorrectDecision: 0
   CutsceneOnServe: {fileID: 0}
@@ -55,6 +56,6 @@ MonoBehaviour:
   RequiredFlags:
   - topup_judol
   ForbiddenFlags: []
-  ServeLine: "Makasih, Cak. Saya nggak akan lupa."
-  RefuseLine: "Iya... saya ngerti."
+  ServeLine: Makasih, Cak. Saya nggak akan lupa.
+  RefuseLine: Iya... saya ngerti.
   VoicePitch: 0.85

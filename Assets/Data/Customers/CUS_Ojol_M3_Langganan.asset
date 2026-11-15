@@ -17,14 +17,14 @@ MonoBehaviour:
   Head: {fileID: 0}
   Outfit: {fileID: 0}
   Expressions: []
-  RequestText: "Cak! Yang biasa, ya. Kopi sama rokok."
+  RequestText: Cak! Yang biasa, ya. Kopi sama rokok.
   Price: 30000
   HasPatienceTimer: 1
   HasKTP: 1
-  KtpAge: 30
-  KtpName: "Ahmad Fauzi"
-  KtpBirth: "Bangkalan, 11-05-1996"
-  KtpAddress: "Jl. Trunojoyo 41"
+  KtpAge: 25
+  KtpName: Nugraha Riady
+  KtpBirth: 11-10-2001
+  KtpAddress: Jl. Mawar No 8
   KtpPhoto: {fileID: 0}
   Uniform: 0
   PhoneScreen: {fileID: 0}
@@ -39,6 +39,6 @@ MonoBehaviour:
   RequiredFlags: []
   ForbiddenFlags:
   - ojol_ditolak
-  ServeLine: ""
-  RefuseLine: ""
+  ServeLine: 
+  RefuseLine: 
   VoicePitch: 1

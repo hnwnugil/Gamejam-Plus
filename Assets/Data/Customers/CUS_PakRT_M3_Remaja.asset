@@ -17,13 +17,14 @@ MonoBehaviour:
   Head: {fileID: 0}
   Outfit: {fileID: 0}
   Expressions: []
-  RequestText: "Kopi hitam satu, Cak. Ada ibu-ibu nyari warung yang jual rokok ke anaknya. Hati-hati, Cak."
+  RequestText: Kopi hitam satu, Cak. Ada ibu-ibu nyari warung yang jual rokok ke anaknya. Hati-hati, Cak.
   Price: 5000
+  HasPatienceTimer: 0
   HasKTP: 1
-  KtpAge: 58
-  KtpName: "Mohammad Hasan"
-  KtpBirth: "Sumenep, 17-08-1968"
-  KtpAddress: "Gang Melati RT 03 RW 02"
+  KtpAge: 39
+  KtpName: Iyan Suharjo
+  KtpBirth: 9-01-1987
+  KtpAddress: Jl. Melati No 15
   KtpPhoto: {fileID: 0}
   Uniform: 0
   PhoneScreen: {fileID: 0}
@@ -38,6 +39,6 @@ MonoBehaviour:
   RequiredFlags:
   - rokok_remaja
   ForbiddenFlags: []
-  ServeLine: ""
-  RefuseLine: ""
+  ServeLine: 
+  RefuseLine: 
   VoicePitch: 1

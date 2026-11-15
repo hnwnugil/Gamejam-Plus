@@ -17,14 +17,14 @@ MonoBehaviour:
   Head: {fileID: 0}
   Outfit: {fileID: 0}
   Expressions: []
-  RequestText: "Cak! Aku juara dua! Kopi sepuluh sachet sama camilan, buat anak-anak kos. Aku traktir!"
+  RequestText: Cak! Aku juara dua! Kopi sepuluh sachet sama camilan, buat anak-anak kos. Aku traktir!
   Price: 60000
   HasPatienceTimer: 1
   HasKTP: 1
-  KtpAge: 20
-  KtpName: "Dimas Prasetyo"
-  KtpBirth: "Sumenep, 14-06-2006"
-  KtpAddress: "Kos Putra Pak Haji, Jl. Kampus 7"
+  KtpAge: 23
+  KtpName: Mamat Yunus
+  KtpBirth: 15-12-2003
+  KtpAddress: Jl. Mawar No 15
   KtpPhoto: {fileID: 0}
   Uniform: 0
   PhoneScreen: {fileID: 0}
@@ -39,6 +39,6 @@ MonoBehaviour:
   RequiredFlags:
   - topup_mahasiswa
   ForbiddenFlags: []
-  ServeLine: ""
-  RefuseLine: ""
+  ServeLine: 
+  RefuseLine: 
   VoicePitch: 1

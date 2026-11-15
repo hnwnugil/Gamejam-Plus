@@ -17,14 +17,14 @@ MonoBehaviour:
   Head: {fileID: 0}
   Outfit: {fileID: 0}
   Expressions: []
-  RequestText: "Cak, kopi sachet satu sama rokok sebungkus. Cepat, ya, ada orderan."
+  RequestText: Cak, kopi sachet satu sama rokok sebungkus. Cepat, ya, ada orderan.
   Price: 30000
   HasPatienceTimer: 1
   HasKTP: 1
-  KtpAge: 30
-  KtpName: "Ahmad Fauzi"
-  KtpBirth: "Bangkalan, 11-05-1996"
-  KtpAddress: "Jl. Trunojoyo 41"
+  KtpAge: 25
+  KtpName: Nugraha Riady
+  KtpBirth: 11-10-2001
+  KtpAddress: Jl. Mawar No 8
   KtpPhoto: {fileID: 0}
   Uniform: 0
   PhoneScreen: {fileID: 0}
@@ -32,70 +32,70 @@ MonoBehaviour:
   PhoneApps: []
   Dialogue:
   - Id: root
-    CustomerLine: ""
+    CustomerLine: 
     Choices:
-    - PlayerLine: "Boleh lihat KTP-nya, Mas?"
+    - PlayerLine: Boleh lihat KTP-nya, Mas?
       NextNodeId: a
       Requires: 0
       Inspects: 1
-    - PlayerLine: "Orderan ke mana, Mas?"
+    - PlayerLine: Orderan ke mana, Mas?
       NextNodeId: b
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Rokoknya yang mana, Mas?"
+    - PlayerLine: Rokoknya yang mana, Mas?
       NextNodeId: c
       Requires: 0
       Inspects: 0
   - Id: a
-    CustomerLine: "Lho, saya sudah kepala tiga, Cak. Nih."
+    CustomerLine: Lho, saya sudah kepala tiga, Cak. Nih.
     Choices:
-    - PlayerLine: "Maaf, Mas, prosedur."
+    - PlayerLine: Maaf, Mas, prosedur.
       NextNodeId: a1
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Kok kelihatan muda, Mas?"
+    - PlayerLine: Kok kelihatan muda, Mas?
       NextNodeId: a2
       Requires: 0
       Inspects: 0
   - Id: a1
-    CustomerLine: "Iya, nggak apa-apa. Bagus malah, warungnya tertib."
+    CustomerLine: Iya, nggak apa-apa. Bagus malah, warungnya tertib.
     Choices: []
   - Id: a2
-    CustomerLine: "Hehe, makasih. Tapi beneran tua, anak saya sudah dua."
+    CustomerLine: Hehe, makasih. Tapi beneran tua, anak saya sudah dua.
     Choices: []
   - Id: b
-    CustomerLine: "Antar makanan ke kos-kosan. Telat lima menit, dapat bintang satu."
+    CustomerLine: Antar makanan ke kos-kosan. Telat lima menit, dapat bintang satu.
     Choices:
-    - PlayerLine: "Hati-hati, jangan ngebut."
+    - PlayerLine: Hati-hati, jangan ngebut.
       NextNodeId: b1
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Kopi dulu atau rokok dulu?"
+    - PlayerLine: Kopi dulu atau rokok dulu?
       NextNodeId: b2
       Requires: 0
       Inspects: 0
   - Id: b1
-    CustomerLine: "Makanya butuh kopi sama rokok, Cak. Ngantuk dari subuh."
+    CustomerLine: Makanya butuh kopi sama rokok, Cak. Ngantuk dari subuh.
     Choices: []
   - Id: b2
-    CustomerLine: "Dua-duanya, Cak, cepat!"
+    CustomerLine: Dua-duanya, Cak, cepat!
     Choices: []
   - Id: c
-    CustomerLine: "Yang biasa, yang paling murah."
+    CustomerLine: Yang biasa, yang paling murah.
     Choices:
-    - PlayerLine: "Ini, Mas."
+    - PlayerLine: Ini, Mas.
       NextNodeId: c1
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Yang murah habis, tinggal yang mahal."
+    - PlayerLine: Yang murah habis, tinggal yang mahal.
       NextNodeId: c2
       Requires: 0
       Inspects: 0
   - Id: c1
-    CustomerLine: "Sip. Berapa semuanya?"
+    CustomerLine: Sip. Berapa semuanya?
     Choices: []
   - Id: c2
-    CustomerLine: "Waduh. Ya sudah, nggak apa-apa, ambil."
+    CustomerLine: Waduh. Ya sudah, nggak apa-apa, ambil.
     Choices: []
   CorrectDecision: 0
   CutsceneOnServe: {fileID: 0}
@@ -105,6 +105,6 @@ MonoBehaviour:
   - ojol_ditolak
   RequiredFlags: []
   ForbiddenFlags: []
-  ServeLine: "Suwun, Cak! Besok mampir lagi."
-  RefuseLine: "Lho, salah saya apa? Ya sudah, beli di warung sebelah."
+  ServeLine: Suwun, Cak! Besok mampir lagi.
+  RefuseLine: Lho, salah saya apa? Ya sudah, beli di warung sebelah.
   VoicePitch: 1

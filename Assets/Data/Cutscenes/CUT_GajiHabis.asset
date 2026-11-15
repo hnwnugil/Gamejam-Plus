@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.CutsceneData
   Background: {fileID: 21300000, guid: 0c3941707aa15394487a922ff2e920a4, type: 3}
   Character: {fileID: 0}
-  Caption: Pak Darto menatap layar HP sampai subuh. Gaji sebulan habis di mesin slot.
+  Caption: Pak Hartono menatap layar HP sampai subuh. Gaji sebulan habis di mesin slot.
   Duration: 3
   IsBad: 1
   Stinger: {fileID: 0}

@@ -17,13 +17,14 @@ MonoBehaviour:
   Head: {fileID: 0}
   Outfit: {fileID: 0}
   Expressions: []
-  RequestText: "Malam, Cak. Kopi hitam satu, gulanya sedikit. Penjaga baru, ya?"
+  RequestText: Malam, Cak. Kopi hitam satu, gulanya sedikit. Penjaga baru, ya?
   Price: 5000
+  HasPatienceTimer: 0
   HasKTP: 1
-  KtpAge: 58
-  KtpName: "Mohammad Hasan"
-  KtpBirth: "Sumenep, 17-08-1968"
-  KtpAddress: "Gang Melati RT 03 RW 02"
+  KtpAge: 39
+  KtpName: Iyan Suharjo
+  KtpBirth: 9-01-1987
+  KtpAddress: Jl. Melati No 15
   KtpPhoto: {fileID: 0}
   Uniform: 0
   PhoneScreen: {fileID: 0}
@@ -31,70 +32,70 @@ MonoBehaviour:
   PhoneApps: []
   Dialogue:
   - Id: root
-    CustomerLine: ""
+    CustomerLine: 
     Choices:
-    - PlayerLine: "Iya, Pak. Baru malam ini."
+    - PlayerLine: Iya, Pak. Baru malam ini.
       NextNodeId: a
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Kopinya lima ribu, Pak."
+    - PlayerLine: Kopinya lima ribu, Pak.
       NextNodeId: b
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Bapak siapa, ya?"
+    - PlayerLine: Bapak siapa, ya?
       NextNodeId: c
       Requires: 0
       Inspects: 0
   - Id: a
-    CustomerLine: "Juragan titip pesan: jangan asal jual. Warung ini sudah kayak rumah kedua warga."
+    CustomerLine: 'Juragan titip pesan: jangan asal jual. Warung ini sudah kayak rumah kedua warga.'
     Choices:
-    - PlayerLine: "Maksudnya gimana, Pak?"
+    - PlayerLine: Maksudnya gimana, Pak?
       NextNodeId: a1
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Siap, Pak. Saya hati-hati."
+    - PlayerLine: Siap, Pak. Saya hati-hati.
       NextNodeId: a2
       Requires: 0
       Inspects: 0
   - Id: a1
-    CustomerLine: "Anak sekolah jangan dikasih rokok. Kalau ragu, minta KTP-nya."
+    CustomerLine: Anak sekolah jangan dikasih rokok. Kalau ragu, minta KTP-nya.
     Choices: []
   - Id: a2
-    CustomerLine: "Bagus. Kalau ada yang top-up aneh-aneh, lihat HP-nya dulu."
+    CustomerLine: Bagus. Kalau ada yang top-up aneh-aneh, lihat HP-nya dulu.
     Choices: []
   - Id: b
-    CustomerLine: "Langsung dagang, ya. Nih, uang pas."
+    CustomerLine: Langsung dagang, ya. Nih, uang pas.
     Choices:
-    - PlayerLine: "Ada kabar apa di kampung, Pak?"
+    - PlayerLine: Ada kabar apa di kampung, Pak?
       NextNodeId: b1
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Terima kasih, Pak."
+    - PlayerLine: Terima kasih, Pak.
       NextNodeId: b2
       Requires: 0
       Inspects: 0
   - Id: b1
-    CustomerLine: "Lagi ramai judi online. Banyak bapak-bapak gajinya habis. Hati-hati kalau ada yang top-up."
+    CustomerLine: Lagi ramai judi online. Banyak bapak-bapak gajinya habis. Hati-hati kalau ada yang top-up.
     Choices: []
   - Id: b2
-    CustomerLine: "Sama-sama. Kalau ada apa-apa, saya di pos ronda."
+    CustomerLine: Sama-sama. Kalau ada apa-apa, saya di pos ronda.
     Choices: []
   - Id: c
-    CustomerLine: "Saya Pak RT sini. Tiap malam ngopi di sini sebelum ronda."
+    CustomerLine: Saya Pak RT sini. Tiap malam ngopi di sini sebelum ronda.
     Choices:
-    - PlayerLine: "Wah, langganan berarti."
+    - PlayerLine: Wah, langganan berarti.
       NextNodeId: c1
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Ronda sampai jam berapa, Pak?"
+    - PlayerLine: Ronda sampai jam berapa, Pak?
       NextNodeId: c2
       Requires: 0
       Inspects: 0
   - Id: c1
-    CustomerLine: "Langganan sekaligus pengawas, hehe. Warung ini harus bersih dari yang aneh-aneh."
+    CustomerLine: Langganan sekaligus pengawas, hehe. Warung ini harus bersih dari yang aneh-aneh.
     Choices: []
   - Id: c2
-    CustomerLine: "Sampai subuh. Kalau ada anak kecil keluyuran malam, suruh pulang."
+    CustomerLine: Sampai subuh. Kalau ada anak kecil keluyuran malam, suruh pulang.
     Choices: []
   CorrectDecision: 0
   CutsceneOnServe: {fileID: 0}
@@ -103,6 +104,6 @@ MonoBehaviour:
   FlagsOnRefuse: []
   RequiredFlags: []
   ForbiddenFlags: []
-  ServeLine: "Suwun, Cak. Semangat jaga malam pertama."
-  RefuseLine: "Lho, kopi saja ditolak? Ya sudah, saya ngopi di pos."
+  ServeLine: Suwun, Cak. Semangat jaga malam pertama.
+  RefuseLine: Lho, kopi saja ditolak? Ya sudah, saya ngopi di pos.
   VoicePitch: 1

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.CutsceneData
   Background: {fileID: 0}
   Character: {fileID: 0}
-  Caption: "Pak Darto pulang membawa gaji utuh."
+  Caption: Pak Hartono pulang membawa gaji utuh.
   Duration: 3
   IsBad: 0
   Stinger: {fileID: 0}

@@ -17,13 +17,14 @@ MonoBehaviour:
   Head: {fileID: 0}
   Outfit: {fileID: 0}
   Expressions: []
-  RequestText: "Cak... beras dua kilo, minyak, sama gas melon. Tapi... boleh ngutang dulu? Suami belum gajian."
+  RequestText: Cak... beras dua kilo, minyak, sama gas melon. Tapi... boleh ngutang dulu? Suami belum gajian.
   Price: 0
+  HasPatienceTimer: 0
   HasKTP: 1
-  KtpAge: 36
-  KtpName: "Sumiati"
-  KtpBirth: "Pamekasan, 02-09-1990"
-  KtpAddress: "Gang Belakang RT 03 RW 02"
+  KtpAge: 24
+  KtpName: Clarisa Risa
+  KtpBirth: 5-02-2002
+  KtpAddress: Jl. Melati No 12
   KtpPhoto: {fileID: 0}
   Uniform: 0
   PhoneScreen: {fileID: 0}
@@ -31,70 +32,70 @@ MonoBehaviour:
   PhoneApps: []
   Dialogue:
   - Id: root
-    CustomerLine: ""
+    CustomerLine: 
     Choices:
-    - PlayerLine: "Gajiannya kapan, Bu?"
+    - PlayerLine: Gajiannya kapan, Bu?
       NextNodeId: a
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Maaf, Bu, warung nggak terima hutang."
+    - PlayerLine: Maaf, Bu, warung nggak terima hutang.
       NextNodeId: b
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Totalnya sembilan puluh lima ribu, Bu."
+    - PlayerLine: Totalnya sembilan puluh lima ribu, Bu.
       NextNodeId: c
       Requires: 0
       Inspects: 0
   - Id: a
-    CustomerLine: "Katanya minggu depan. Tapi sudah dua bulan katanya minggu depan terus."
+    CustomerLine: Katanya minggu depan. Tapi sudah dua bulan katanya minggu depan terus.
     Choices:
-    - PlayerLine: "Suaminya kerja apa, Bu?"
+    - PlayerLine: Suaminya kerja apa, Bu?
       NextNodeId: a1
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Anaknya berapa, Bu?"
+    - PlayerLine: Anaknya berapa, Bu?
       NextNodeId: a2
       Requires: 0
       Inspects: 0
   - Id: a1
-    CustomerLine: "Kuli bangunan. Akhir-akhir ini sering pulang subuh, uangnya entah ke mana."
+    CustomerLine: Kuli bangunan. Akhir-akhir ini sering pulang subuh, uangnya entah ke mana.
     Choices: []
   - Id: a2
-    CustomerLine: "Dua, Cak. Yang kecil dari siang belum makan."
+    CustomerLine: Dua, Cak. Yang kecil dari siang belum makan.
     Choices: []
   - Id: b
-    CustomerLine: "Saya tahu, Cak... Tapi sekali ini saja. Nanti saya bayar."
+    CustomerLine: Saya tahu, Cak... Tapi sekali ini saja. Nanti saya bayar.
     Choices:
-    - PlayerLine: "Nanti juragan marah, Bu."
+    - PlayerLine: Nanti juragan marah, Bu.
       NextNodeId: b1
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Ada jaminan, Bu?"
+    - PlayerLine: Ada jaminan, Bu?
       NextNodeId: b2
       Requires: 0
       Inspects: 0
   - Id: b1
-    CustomerLine: "Saya nggak minta banyak. Beras saja juga nggak apa-apa."
+    CustomerLine: Saya nggak minta banyak. Beras saja juga nggak apa-apa.
     Choices: []
   - Id: b2
-    CustomerLine: "Cuma ini... cincin kawin. Tapi jangan dijual, ya, Cak."
+    CustomerLine: Cuma ini... cincin kawin. Tapi jangan dijual, ya, Cak.
     Choices: []
   - Id: c
-    CustomerLine: "Iya, Cak... saya cuma pegang sepuluh ribu."
+    CustomerLine: Iya, Cak... saya cuma pegang sepuluh ribu.
     Choices:
-    - PlayerLine: "Kalau dikurangi, Bu?"
+    - PlayerLine: Kalau dikurangi, Bu?
       NextNodeId: c1
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Nanti suami Ibu yang bayar?"
+    - PlayerLine: Nanti suami Ibu yang bayar?
       NextNodeId: c2
       Requires: 0
       Inspects: 0
   - Id: c1
-    CustomerLine: "Beras sama gas saja, Cak. Minyaknya nggak usah."
+    CustomerLine: Beras sama gas saja, Cak. Minyaknya nggak usah.
     Choices: []
   - Id: c2
-    CustomerLine: "Iya... semoga. Saya sendiri nggak yakin."
+    CustomerLine: Iya... semoga. Saya sendiri nggak yakin.
     Choices: []
   CorrectDecision: 0
   CutsceneOnServe: {fileID: 0}
@@ -105,6 +106,6 @@ MonoBehaviour:
   - ibu_ditolak
   RequiredFlags: []
   ForbiddenFlags: []
-  ServeLine: "Ya Allah, makasih, Cak. Saya pasti bayar, saya janji."
-  RefuseLine: "...Iya, Cak. Maaf ngerepotin."
+  ServeLine: Ya Allah, makasih, Cak. Saya pasti bayar, saya janji.
+  RefuseLine: ...Iya, Cak. Maaf ngerepotin.
   VoicePitch: 1
