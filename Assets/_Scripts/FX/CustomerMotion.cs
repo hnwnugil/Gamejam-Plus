@@ -82,6 +82,7 @@ namespace WarungMadura.FX
                 g.sortingLayerName = _parts[i].sortingLayerName;
                 g.sortingOrder = _parts[i].sortingOrder;
                 g.maskInteraction = _parts[i].maskInteraction;   // ikut terpotong di batas etalase
+                g.sharedMaterial = _parts[i].sharedMaterial;     // ikut kena cahaya 2D (Sprite-Lit)
                 g.enabled = false;
                 _ghost[i] = g;
             }
@@ -94,6 +95,7 @@ namespace WarungMadura.FX
             sr.sortingLayerName = _sortingLayer;
             sr.sortingOrder = -1;
             sr.maskInteraction = _anchor != null ? _anchor.maskInteraction : SpriteMaskInteraction.None;
+            if (_anchor != null) sr.sharedMaterial = _anchor.sharedMaterial;
             sr.color = _shadowColor;
             sr.enabled = false;
             return sr;

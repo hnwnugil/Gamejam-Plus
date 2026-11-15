@@ -2,7 +2,9 @@
     "name": "WarungMadura.FX",
     "rootNamespace": "WarungMadura.FX",
     "references": [
-        "GUID:2c5596d5c0076be658e1eb1c296bd0f8"
+        "GUID:2c5596d5c0076be658e1eb1c296bd0f8",
+        "GUID:15fc0a57446b3144c949da3e2b9737a9",
+        "GUID:516a5277b8c3b4f4c8cc86b77b1591ff"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
