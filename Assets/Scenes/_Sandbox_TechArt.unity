@@ -193,6 +193,59 @@ Transform:
   - {fileID: 707085665}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &889600080
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 889600081}
+  - component: {fileID: 889600082}
+  m_Layer: 0
+  m_Name: AUD_Cutscene
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &889600081
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 889600080}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1466093731}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &889600082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 889600080}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76a73ad905828064994f27fdf34a20aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WarungMadura.Audio::WarungMadura.Audio.CutsceneAudio
+  _audio: {fileID: 1256909566}
+  _default: {fileID: 24500006, guid: 3039c6e69c5aef6499b9eb54dca0d6b2, type: 2}
+  _cutscene: {fileID: -2701587965300282085, guid: 3039c6e69c5aef6499b9eb54dca0d6b2, type: 2}
+  _badStinger: {fileID: 8300000, guid: f7d613e60efb7ed498defe16d70fcfe0, type: 3}
+  _goodStinger: {fileID: 0}
+  _stingerVolume: 1
+  _toCutscene: 0.4
+  _toDefault: 0.8
+  _releaseDelay: 0.1
 --- !u!1 &961739749
 GameObject:
   m_ObjectHideFlags: 0
@@ -574,6 +627,7 @@ Transform:
   m_Children:
   - {fileID: 1256909564}
   - {fileID: 1630970899}
+  - {fileID: 889600081}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1591637332
