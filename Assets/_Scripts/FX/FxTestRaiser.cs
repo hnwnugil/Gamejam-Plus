@@ -59,6 +59,13 @@ namespace WarungMadura.FX
         [ContextMenu("Customer Arrived")] public void Arrived() { Log("CustomerArrived"); GameEvents.RaiseCustomerArrived(Customer); }
         [ContextMenu("Inspect KTP")] public void InspectKtp() { Log("Inspected KTP"); GameEvents.RaiseCustomerInspected(Customer, InspectTool.KTP); }
         [ContextMenu("Inspect Phone")] public void InspectPhone() { Log("Inspected Phone"); GameEvents.RaiseCustomerInspected(Customer, InspectTool.Phone); }
+        [ContextMenu("Phone App Opened")] public void AppOpened()
+        {
+            var app = Customer != null && Customer.PhoneApps != null && Customer.PhoneApps.Length > 0
+                ? Customer.PhoneApps[0] : new PhoneApp { Label = "TEST" };
+            Log("PhoneAppOpened " + app.Label);
+            GameEvents.RaisePhoneAppOpened(Customer, app);
+        }
         [ContextMenu("Serve")] public void Serve() { Log("Decision Serve"); GameEvents.RaiseDecisionMade(Customer, Decision.Serve); }
         [ContextMenu("Refuse")] public void Refuse() { Log("Decision Refuse"); GameEvents.RaiseDecisionMade(Customer, Decision.Refuse); }
         [ContextMenu("Left Impatient")] public void LeftImpatient() { Log("LeftImpatient"); GameEvents.RaiseCustomerLeftImpatient(Customer); }
@@ -83,6 +90,7 @@ namespace WarungMadura.FX
             if (GUILayout.Button("Customer Arrived")) Arrived();
             if (GUILayout.Button("Inspect KTP")) InspectKtp();
             if (GUILayout.Button("Inspect Phone")) InspectPhone();
+            if (GUILayout.Button("Phone App Opened")) AppOpened();
             if (GUILayout.Button("Serve")) Serve();
             if (GUILayout.Button("Refuse")) Refuse();
             if (GUILayout.Button("Left Impatient")) LeftImpatient();
