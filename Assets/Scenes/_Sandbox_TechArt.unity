@@ -4028,7 +4028,7 @@ MonoBehaviour:
   - Id: 2
     Panel: {fileID: 1998669068}
   _toMenu: {fileID: 2072905321}
-  _sceneName: Main
+  _sceneName: Menu
 --- !u!114 &976716444
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7668,7 +7668,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
