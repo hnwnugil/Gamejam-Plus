@@ -257,8 +257,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Tiga malam menjaga warung. Setiap pilihan ada akibatnya.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1d463fa33c5ad7d4c8b5aed98b2f4c99, type: 2}
+  m_sharedMaterial: {fileID: -6769881280077828460, guid: 1d463fa33c5ad7d4c8b5aed98b2f4c99, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -531,7 +531,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: WARUNG MADURA
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1d463fa33c5ad7d4c8b5aed98b2f4c99, type: 2}
   m_sharedMaterial: {fileID: 724524036}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 724524036}

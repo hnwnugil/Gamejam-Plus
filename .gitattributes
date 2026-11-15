@@ -180,3 +180,7 @@ Assets/Art/**/*.png -filter -diff -merge binary
 Assets/Audio/**/*.[wW][aA][vV] -filter -diff -merge binary
 Assets/Audio/**/*.[mM][pP]3 -filter -diff -merge binary
 Assets/Audio/**/*.[oO][gG][gG] -filter -diff -merge binary
+
+# Dikeluarkan dari LFS: kuota LFS GitHub habis; font UI kecil (Bree Serif ~46 KB, SIL OFL)
+Assets/Art/UI/Fonts/*.[tT][tT][fF] -filter -diff -merge binary
+Assets/Art/UI/Fonts/*.[oO][tT][fF] -filter -diff -merge binary
