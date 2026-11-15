@@ -175,3 +175,8 @@ Assets/TextMesh[[:space:]]Pro/Fonts/LiberationSans.ttf -filter -diff -merge bina
 
 # Dikeluarkan dari LFS: kuota LFS GitHub habis, sprite pixel art kecil (total < 100 KB)
 Assets/Art/**/*.png -filter -diff -merge binary
+
+# Dikeluarkan dari LFS: kuota LFS GitHub habis; audio sumber kecil (SFX < 1 MB, loop ambience < 5 MB)
+Assets/Audio/**/*.[wW][aA][vV] -filter -diff -merge binary
+Assets/Audio/**/*.[mM][pP]3 -filter -diff -merge binary
+Assets/Audio/**/*.[oO][gG][gG] -filter -diff -merge binary
