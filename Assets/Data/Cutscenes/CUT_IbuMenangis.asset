@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbd084bde92bf524e8b179e18b22b8e2, type: 3}
   m_Name: CUT_IbuMenangis
   m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.CutsceneData
-  Background: {fileID: 0}
+  Background: {fileID: 21300000, guid: ecaa130ecb44636449aa5460fb55b5f2, type: 3}
   Character: {fileID: 0}
   Caption: Malam itu Bu Clarisa pulang dengan tangan kosong. Anaknya yang kecil tertidur sambil menangis kelaparan.
   Duration: 3

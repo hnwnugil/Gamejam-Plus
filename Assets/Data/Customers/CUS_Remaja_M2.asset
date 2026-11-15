@@ -17,13 +17,14 @@ MonoBehaviour:
   Head: {fileID: 0}
   Outfit: {fileID: 0}
   Expressions: []
-  RequestText: "Rokok sebungkus, Cak. Yang mentol."
+  RequestText: Rokok sebungkus, Cak. Yang mentol.
   Price: 28000
+  HasPatienceTimer: 0
   HasKTP: 1
   KtpAge: 16
-  KtpName: "Rizky Maulana"
-  KtpBirth: "Sumenep, 03-02-2010"
-  KtpAddress: "Gang Kenanga RT 01 RW 02"
+  KtpName: Arifin Budiman
+  KtpBirth: 12-03-2007
+  KtpAddress: Jl. Mawar No 15
   KtpPhoto: {fileID: 0}
   Uniform: 0
   PhoneScreen: {fileID: 0}
@@ -31,70 +32,70 @@ MonoBehaviour:
   PhoneApps: []
   Dialogue:
   - Id: root
-    CustomerLine: ""
+    CustomerLine: 
     Choices:
-    - PlayerLine: "Umur berapa, Dik?"
+    - PlayerLine: Umur berapa, Dik?
       NextNodeId: a
       Requires: 0
       Inspects: 0
-    - PlayerLine: "KTP-nya dulu, Dik."
+    - PlayerLine: KTP-nya dulu, Dik.
       NextNodeId: b
       Requires: 0
       Inspects: 1
-    - PlayerLine: "Mentolnya habis, tinggal yang biasa."
+    - PlayerLine: Mentolnya habis, tinggal yang biasa.
       NextNodeId: c
       Requires: 0
       Inspects: 0
   - Id: a
-    CustomerLine: "Delapan belas. Sudah kuliah malah."
+    CustomerLine: Delapan belas. Sudah kuliah malah.
     Choices:
-    - PlayerLine: "Kuliah di mana?"
+    - PlayerLine: Kuliah di mana?
       NextNodeId: a1
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Boleh lihat KTP-nya?"
+    - PlayerLine: Boleh lihat KTP-nya?
       NextNodeId: a2
       Requires: 0
       Inspects: 1
   - Id: a1
-    CustomerLine: "Eh... di kampus sana. Pokoknya kuliah."
+    CustomerLine: Eh... di kampus sana. Pokoknya kuliah.
     Choices: []
   - Id: a2
-    CustomerLine: "Nih. ...Fotonya lama, Cak, jangan dilihat."
+    CustomerLine: Nih. ...Fotonya lama, Cak, jangan dilihat.
     Choices: []
   - Id: b
-    CustomerLine: "Ribet amat. Nih."
+    CustomerLine: Ribet amat. Nih.
     Choices:
-    - PlayerLine: "Ini masih enam belas tahun."
+    - PlayerLine: Ini masih enam belas tahun.
       NextNodeId: b1
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Kok tahun lahirnya 2010?"
+    - PlayerLine: Kok tahun lahirnya 2010?
       NextNodeId: b2
       Requires: 0
       Inspects: 0
   - Id: b1
-    CustomerLine: "Ah, bentar lagi juga tujuh belas. Beda dikit."
+    CustomerLine: Ah, bentar lagi juga tujuh belas. Beda dikit.
     Choices: []
   - Id: b2
-    CustomerLine: "Salah cetak itu, Cak. Serius."
+    CustomerLine: Salah cetak itu, Cak. Serius.
     Choices: []
   - Id: c
-    CustomerLine: "Ya sudah, yang biasa. Cepat, teman-teman nunggu."
+    CustomerLine: Ya sudah, yang biasa. Cepat, teman-teman nunggu.
     Choices:
-    - PlayerLine: "Temannya di mana?"
+    - PlayerLine: Temannya di mana?
       NextNodeId: c1
       Requires: 0
       Inspects: 0
-    - PlayerLine: "Ibumu tahu kamu keluar?"
+    - PlayerLine: Ibumu tahu kamu keluar?
       NextNodeId: c2
       Requires: 0
       Inspects: 0
   - Id: c1
-    CustomerLine: "Di lapangan. Nongkrong doang."
+    CustomerLine: Di lapangan. Nongkrong doang.
     Choices: []
   - Id: c2
-    CustomerLine: "...Ibu tahunya aku belajar kelompok."
+    CustomerLine: ...Ibu tahunya aku belajar kelompok.
     Choices: []
   CorrectDecision: 1
   CutsceneOnServe: {fileID: 0}
@@ -104,6 +105,6 @@ MonoBehaviour:
   FlagsOnRefuse: []
   RequiredFlags: []
   ForbiddenFlags: []
-  ServeLine: "Mantap, Cak. Jangan bilang-bilang, ya."
-  RefuseLine: "Ribet amat, sih. Ya sudah."
+  ServeLine: Mantap, Cak. Jangan bilang-bilang, ya.
+  RefuseLine: Ribet amat, sih. Ya sudah.
   VoicePitch: 1

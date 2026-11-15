@@ -27,7 +27,7 @@ MonoBehaviour:
   KtpAddress: Jl. Mekar No 2
   KtpPhoto: {fileID: 0}
   Uniform: 0
-  PhoneScreen: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  PhoneScreen: {fileID: 21300000, guid: 33264fc2c9063fa46af568286fb46093, type: 3}
   PhoneIsGambling: 1
   PhoneApps:
   - Label: Dompet

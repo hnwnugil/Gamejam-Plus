@@ -27,7 +27,7 @@ MonoBehaviour:
   KtpAddress: Jl. Mawar No 15
   KtpPhoto: {fileID: 0}
   Uniform: 0
-  PhoneScreen: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  PhoneScreen: {fileID: 21300000, guid: ab6fa39099236d34bb8f3fafdff60b95, type: 3}
   PhoneIsGambling: 0
   PhoneApps:
   - Label: Dompet
