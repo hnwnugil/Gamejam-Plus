@@ -573,6 +573,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1256909564}
+  - {fileID: 1630970899}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1591637332
@@ -654,6 +655,64 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1630970898
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1630970899}
+  - component: {fileID: 1630970900}
+  m_Layer: 0
+  m_Name: AMB_Ambience
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1630970899
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1630970898}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1466093731}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1630970900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1630970898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1143f367cebd689449f0db8e84de68e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WarungMadura.Audio::WarungMadura.Audio.AmbienceSwitcher
+  _ambienceGroup: {fileID: -2241492229055284952, guid: 3039c6e69c5aef6499b9eb54dca0d6b2, type: 2}
+  _loops:
+  - Clip: {fileID: 8300000, guid: 0684ac15816e95d4c8501269b6e2f842, type: 3}
+    Volume: 0.5
+  - Clip: {fileID: 8300000, guid: 0f061bdea219f234b9a1fdd0a88742f6, type: 3}
+    Volume: 0.8
+  - Clip: {fileID: 8300000, guid: 842f49c1f79486b40a3d903e3cda8d45, type: 3}
+    Volume: 0.05
+  _nightVolume:
+  - 1
+  - 1
+  - 0.8
+  _fadeIn: 2
+  _fadeOut: 1.5
 --- !u!1 &2088029948
 GameObject:
   m_ObjectHideFlags: 0
