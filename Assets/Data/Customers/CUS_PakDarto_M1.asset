@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89214d7b66a1d517ea54bb682768f1cc, type: 3}
+  m_Name: CUS_PakDarto_M1
+  m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.CustomerData
+  Id: CUS_PakDarto_M1
+  Body: {fileID: 21300000, guid: 4ba21efba35268c44bdcc390092e6b98, type: 3}
+  Head: {fileID: 0}
+  Outfit: {fileID: 0}
+  Expressions: []
+  RequestText: "Cak, isi saldo dompet digital, dua ratus ribu. Cepat, ya."
+  Price: 200000
+  HasKTP: 1
+  KtpAge: 41
+  KtpName: "Darto"
+  KtpBirth: "Sampang, 23-01-1985"
+  KtpAddress: "Gang Belakang RT 03 RW 02"
+  KtpPhoto: {fileID: 0}
+  Uniform: 0
+  PhoneScreen: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  PhoneIsGambling: 1
+  PhoneApps:
+  - Label: "Dompet"
+    Icon: {fileID: 0}
+    Screen: {fileID: 0}
+    ScreenText: "Saldo: Rp 200.000"
+    IsSuspicious: 0
+  - Label: "Chat"
+    Icon: {fileID: 0}
+    Screen: {fileID: 0}
+    ScreenText: "Istri: Pak, beras habis. Anak-anak belum makan."
+    IsSuspicious: 0
+  - Label: "Browser"
+    Icon: {fileID: 0}
+    Screen: {fileID: 0}
+    ScreenText: "RAJA GACOR 77\nPromo malam ini: isi 200 ribu, bonus 100 ribu!\nSaldo slot: Rp 0"
+    IsSuspicious: 1
+  Dialogue:
+  - Id: root
+    CustomerLine: ""
+    Choices:
+    - PlayerLine: "Buat apa, Pak?"
+      NextNodeId: a
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Nomor tujuannya yang mana, Pak?"
+      NextNodeId: b
+      Requires: 0
+      Inspects: 2
+    - PlayerLine: "Nggak sekalian beli beras buat rumah, Pak?"
+      NextNodeId: c
+      Requires: 0
+      Inspects: 0
+  - Id: a
+    CustomerLine: "Buat bayar-bayar online. Urusan saya, lah."
+    Choices:
+    - PlayerLine: "Boleh lihat HP-nya, Pak?"
+      NextNodeId: a1
+      Requires: 0
+      Inspects: 2
+    - PlayerLine: "Banyak juga, Pak. Baru gajian?"
+      NextNodeId: a2
+      Requires: 0
+      Inspects: 0
+  - Id: a1
+    CustomerLine: "Ngapain lihat-lihat? Itu aplikasi biasa."
+    Choices: []
+  - Id: a2
+    CustomerLine: "Iya, baru gajian. Mau saya puter... eh, saya tabung."
+    Choices: []
+  - Id: b
+    CustomerLine: "Itu, yang di layar. Cepat, Cak, lagi... lagi promo."
+    Choices:
+    - PlayerLine: "Ini situs slot, Pak?"
+      NextNodeId: b1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Promo apa, Pak?"
+      NextNodeId: b2
+      Requires: 0
+      Inspects: 0
+  - Id: b1
+    CustomerLine: "Bukan urusanmu. Kamu jual, saya bayar. Selesai."
+    Choices: []
+  - Id: b2
+    CustomerLine: "Isi dua ratus, bonus seratus. Rugi kalau nggak sekarang."
+    Choices: []
+  - Id: c
+    CustomerLine: "Nanti. Kalau sudah menang, saya borong satu warung."
+    Choices:
+    - PlayerLine: "Menang apa, Pak?"
+      NextNodeId: c1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Tadi istri Bapak ke sini, ngutang beras."
+      NextNodeId: c2
+      Requires: 0
+      Inspects: 0
+  - Id: c1
+    CustomerLine: "Ah, sudahlah. Jadi isi atau nggak?"
+    Choices: []
+  - Id: c2
+    CustomerLine: "...Dia ngomong apa? Ah, nanti saya bayar semua."
+    Choices: []
+  CorrectDecision: 1
+  CutsceneOnServe: {fileID: 11400000, guid: 184a3802a6a2b1f0fa6d6cd2b87fc51a, type: 2}
+  CutsceneOnRefuse: {fileID: 11400000, guid: 83ae9e253271640241b5578fb711af29, type: 2}
+  FlagsOnServe:
+  - topup_judol
+  FlagsOnRefuse:
+  - judol_ditolak
+  RequiredFlags: []
+  ForbiddenFlags: []
+  ServeLine: "Nah, gitu, dong."
+  RefuseLine: "Warung apaan ini! Ya sudah!"
+  VoicePitch: 0.85

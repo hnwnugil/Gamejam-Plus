@@ -19,6 +19,7 @@ MonoBehaviour:
   Expressions: []
   RequestText: Kamu yang jual rokok ke anak saya kemarin?
   Price: 0
+  HasPatienceTimer: 1
   HasKTP: 1
   KtpAge: 35
   KtpName: Siti Aminah

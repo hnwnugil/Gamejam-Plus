@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89214d7b66a1d517ea54bb682768f1cc, type: 3}
+  m_Name: CUS_Remaja_M2
+  m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.CustomerData
+  Id: CUS_Remaja_M2
+  Body: {fileID: 21300000, guid: 53e9dbecd8ce6c043ba04abc5bd96256, type: 3}
+  Head: {fileID: 0}
+  Outfit: {fileID: 0}
+  Expressions: []
+  RequestText: "Rokok sebungkus, Cak. Yang mentol."
+  Price: 28000
+  HasKTP: 1
+  KtpAge: 16
+  KtpName: "Rizky Maulana"
+  KtpBirth: "Sumenep, 03-02-2010"
+  KtpAddress: "Gang Kenanga RT 01 RW 02"
+  KtpPhoto: {fileID: 0}
+  Uniform: 0
+  PhoneScreen: {fileID: 0}
+  PhoneIsGambling: 0
+  PhoneApps: []
+  Dialogue:
+  - Id: root
+    CustomerLine: ""
+    Choices:
+    - PlayerLine: "Umur berapa, Dik?"
+      NextNodeId: a
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "KTP-nya dulu, Dik."
+      NextNodeId: b
+      Requires: 0
+      Inspects: 1
+    - PlayerLine: "Mentolnya habis, tinggal yang biasa."
+      NextNodeId: c
+      Requires: 0
+      Inspects: 0
+  - Id: a
+    CustomerLine: "Delapan belas. Sudah kuliah malah."
+    Choices:
+    - PlayerLine: "Kuliah di mana?"
+      NextNodeId: a1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Boleh lihat KTP-nya?"
+      NextNodeId: a2
+      Requires: 0
+      Inspects: 1
+  - Id: a1
+    CustomerLine: "Eh... di kampus sana. Pokoknya kuliah."
+    Choices: []
+  - Id: a2
+    CustomerLine: "Nih. ...Fotonya lama, Cak, jangan dilihat."
+    Choices: []
+  - Id: b
+    CustomerLine: "Ribet amat. Nih."
+    Choices:
+    - PlayerLine: "Ini masih enam belas tahun."
+      NextNodeId: b1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Kok tahun lahirnya 2010?"
+      NextNodeId: b2
+      Requires: 0
+      Inspects: 0
+  - Id: b1
+    CustomerLine: "Ah, bentar lagi juga tujuh belas. Beda dikit."
+    Choices: []
+  - Id: b2
+    CustomerLine: "Salah cetak itu, Cak. Serius."
+    Choices: []
+  - Id: c
+    CustomerLine: "Ya sudah, yang biasa. Cepat, teman-teman nunggu."
+    Choices:
+    - PlayerLine: "Temannya di mana?"
+      NextNodeId: c1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Ibumu tahu kamu keluar?"
+      NextNodeId: c2
+      Requires: 0
+      Inspects: 0
+  - Id: c1
+    CustomerLine: "Di lapangan. Nongkrong doang."
+    Choices: []
+  - Id: c2
+    CustomerLine: "...Ibu tahunya aku belajar kelompok."
+    Choices: []
+  CorrectDecision: 1
+  CutsceneOnServe: {fileID: 0}
+  CutsceneOnRefuse: {fileID: 0}
+  FlagsOnServe:
+  - rokok_remaja
+  FlagsOnRefuse: []
+  RequiredFlags: []
+  ForbiddenFlags: []
+  ServeLine: "Mantap, Cak. Jangan bilang-bilang, ya."
+  RefuseLine: "Ribet amat, sih. Ya sudah."
+  VoicePitch: 1

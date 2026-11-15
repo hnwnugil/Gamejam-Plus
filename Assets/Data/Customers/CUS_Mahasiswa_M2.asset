@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89214d7b66a1d517ea54bb682768f1cc, type: 3}
+  m_Name: CUS_Mahasiswa_M2
+  m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.CustomerData
+  Id: CUS_Mahasiswa_M2
+  Body: {fileID: 21300000, guid: c3e47dfc49da4c8419b8e95664d4476f, type: 3}
+  Head: {fileID: 0}
+  Outfit: {fileID: 0}
+  Expressions: []
+  RequestText: "Cak, top-up sepuluh ribu, ya. Buat game."
+  Price: 10000
+  HasPatienceTimer: 1
+  HasKTP: 1
+  KtpAge: 20
+  KtpName: "Dimas Prasetyo"
+  KtpBirth: "Sumenep, 14-06-2006"
+  KtpAddress: "Kos Putra Pak Haji, Jl. Kampus 7"
+  KtpPhoto: {fileID: 0}
+  Uniform: 0
+  PhoneScreen: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  PhoneIsGambling: 0
+  PhoneApps:
+  - Label: "Dompet"
+    Icon: {fileID: 0}
+    Screen: {fileID: 0}
+    ScreenText: "Saldo: Rp 4.500"
+    IsSuspicious: 0
+  - Label: "Chat"
+    Icon: {fileID: 0}
+    Screen: {fileID: 0}
+    ScreenText: "Grup Kos: Turnamen jam 9 ya, jangan telat!"
+    IsSuspicious: 0
+  - Label: "Game"
+    Icon: {fileID: 0}
+    Screen: {fileID: 0}
+    ScreenText: "TEMBAK JITU MOBILE\nTurnamen Antarkampus, malam ini\nRank: Master"
+    IsSuspicious: 0
+  Dialogue:
+  - Id: root
+    CustomerLine: ""
+    Choices:
+    - PlayerLine: "Game apa, Mas?"
+      NextNodeId: a
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Lihat HP-nya dulu, Mas."
+      NextNodeId: b
+      Requires: 0
+      Inspects: 2
+    - PlayerLine: "Top-up terus, kuliahnya gimana?"
+      NextNodeId: c
+      Requires: 0
+      Inspects: 0
+  - Id: a
+    CustomerLine: "Game tembak-tembakan, Cak. Malam ini ada turnamen antarkampus."
+    Choices:
+    - PlayerLine: "Boleh lihat HP-nya?"
+      NextNodeId: a1
+      Requires: 0
+      Inspects: 2
+    - PlayerLine: "Hadiah turnamennya apa?"
+      NextNodeId: a2
+      Requires: 0
+      Inspects: 0
+  - Id: a1
+    CustomerLine: "Nih, Cak. Lihat, rank-ku sudah tinggi."
+    Choices: []
+  - Id: a2
+    CustomerLine: "Lumayan, Cak. Cukup buat bayar kos bulan ini."
+    Choices: []
+  - Id: b
+    CustomerLine: "Lho, kok dicek? Memangnya kenapa?"
+    Choices:
+    - PlayerLine: "Banyak yang top-up buat judi, Mas."
+      NextNodeId: b1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Prosedur, Mas."
+      NextNodeId: b2
+      Requires: 0
+      Inspects: 0
+  - Id: b1
+    CustomerLine: "Oh... wajar sih dicek. Tapi ini beneran game, kok."
+    Choices: []
+  - Id: b2
+    CustomerLine: "Oke, oke. Cepat, ya, lima belas menit lagi mulai."
+    Choices: []
+  - Id: c
+    CustomerLine: "Hehe, kuliah jalan, Cak. Ini juga buat cari uang."
+    Choices:
+    - PlayerLine: "Cari uang dari game?"
+      NextNodeId: c1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Saya curiga ini judi."
+      NextNodeId: c2
+      Requires: 0
+      Inspects: 0
+  - Id: c1
+    CustomerLine: "Iya, juara satu dapat lima ratus ribu."
+    Choices: []
+  - Id: c2
+    CustomerLine: "Hah? Bukan, Cak! Lihat saja HP-ku!"
+    Choices: []
+  CorrectDecision: 0
+  CutsceneOnServe: {fileID: 0}
+  CutsceneOnRefuse: {fileID: 11400000, guid: 4036f038a0cc275052b1ce2465fda66c, type: 2}
+  FlagsOnServe:
+  - topup_mahasiswa
+  FlagsOnRefuse:
+  - mahasiswa_ditolak
+  RequiredFlags: []
+  ForbiddenFlags: []
+  ServeLine: "Makasih, Cak! Doakan menang, ya!"
+  RefuseLine: "Serius? Ini cuma game, Cak..."
+  VoicePitch: 1

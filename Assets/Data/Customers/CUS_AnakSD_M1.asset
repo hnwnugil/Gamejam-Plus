@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89214d7b66a1d517ea54bb682768f1cc, type: 3}
+  m_Name: CUS_AnakSD_M1
+  m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.CustomerData
+  Id: CUS_AnakSD_M1
+  Body: {fileID: 21300000, guid: fa6fa2847ad907248a5094501de4796d, type: 3}
+  Head: {fileID: 0}
+  Outfit: {fileID: 0}
+  Expressions: []
+  RequestText: "Cak, rokok sebungkus. Disuruh bapak."
+  Price: 25000
+  HasPatienceTimer: 1
+  HasKTP: 0
+  KtpAge: 0
+  KtpName: 
+  KtpBirth: 
+  KtpAddress: 
+  KtpPhoto: {fileID: 0}
+  Uniform: 1
+  PhoneScreen: {fileID: 0}
+  PhoneIsGambling: 0
+  PhoneApps: []
+  Dialogue:
+  - Id: root
+    CustomerLine: ""
+    Choices:
+    - PlayerLine: "Bapakmu mana, Cong?"
+      NextNodeId: a
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Kamu kelas berapa?"
+      NextNodeId: b
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Ada titipan surat dari bapakmu?"
+      NextNodeId: c
+      Requires: 0
+      Inspects: 0
+  - Id: a
+    CustomerLine: "Di rumah, lagi nonton bola. Katanya nggak boleh pulang kalau nggak bawa rokok."
+    Choices:
+    - PlayerLine: "Suruh bapakmu ke sini sendiri."
+      NextNodeId: a1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Rumahmu di mana?"
+      NextNodeId: a2
+      Requires: 0
+      Inspects: 0
+  - Id: a1
+    CustomerLine: "Nanti aku dimarahi, Cak..."
+    Choices: []
+  - Id: a2
+    CustomerLine: "Gang belakang, yang catnya biru. Eh, kok nanya-nanya?"
+    Choices: []
+  - Id: b
+    CustomerLine: "Kelas lima. Tapi aku sudah gede, kok."
+    Choices:
+    - PlayerLine: "Kelas lima belum boleh beli rokok."
+      NextNodeId: b1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Sudah gede kok malam-malam masih pakai seragam?"
+      NextNodeId: b2
+      Requires: 0
+      Inspects: 0
+  - Id: b1
+    CustomerLine: "Kan bukan buat aku, Cak! Buat bapak!"
+    Choices: []
+  - Id: b2
+    CustomerLine: "Belum ganti... habis main sama teman."
+    Choices: []
+  - Id: c
+    CustomerLine: "Nggak ada... tapi uangnya ada, nih."
+    Choices:
+    - PlayerLine: "Uangnya dari mana?"
+      NextNodeId: c1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Ya sudah, sini uangnya."
+      NextNodeId: c2
+      Requires: 0
+      Inspects: 0
+  - Id: c1
+    CustomerLine: "Uang jajan... eh, uang bapak!"
+    Choices: []
+  - Id: c2
+    CustomerLine: "Asyik! Eh... maksudnya, makasih, Cak."
+    Choices: []
+  CorrectDecision: 1
+  CutsceneOnServe: {fileID: 11400000, guid: 41de62b0be795867b714fd9b991151b1, type: 2}
+  CutsceneOnRefuse: {fileID: 11400000, guid: 7a316c2bfc034be0641a1de8b99dad81, type: 2}
+  FlagsOnServe:
+  - rokok_anak_sd
+  FlagsOnRefuse: []
+  RequiredFlags: []
+  ForbiddenFlags: []
+  ServeLine: "Makasih, Cak!"
+  RefuseLine: "Huu, pelit!"
+  VoicePitch: 1.3

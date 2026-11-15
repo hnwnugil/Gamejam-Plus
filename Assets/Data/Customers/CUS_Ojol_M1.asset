@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89214d7b66a1d517ea54bb682768f1cc, type: 3}
+  m_Name: CUS_Ojol_M1
+  m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.CustomerData
+  Id: CUS_Ojol_M1
+  Body: {fileID: 21300000, guid: 75d6327785c5ca646b3e968b17b99cf7, type: 3}
+  Head: {fileID: 0}
+  Outfit: {fileID: 0}
+  Expressions: []
+  RequestText: "Cak, kopi sachet satu sama rokok sebungkus. Cepat, ya, ada orderan."
+  Price: 30000
+  HasPatienceTimer: 1
+  HasKTP: 1
+  KtpAge: 30
+  KtpName: "Ahmad Fauzi"
+  KtpBirth: "Bangkalan, 11-05-1996"
+  KtpAddress: "Jl. Trunojoyo 41"
+  KtpPhoto: {fileID: 0}
+  Uniform: 0
+  PhoneScreen: {fileID: 0}
+  PhoneIsGambling: 0
+  PhoneApps: []
+  Dialogue:
+  - Id: root
+    CustomerLine: ""
+    Choices:
+    - PlayerLine: "Boleh lihat KTP-nya, Mas?"
+      NextNodeId: a
+      Requires: 0
+      Inspects: 1
+    - PlayerLine: "Orderan ke mana, Mas?"
+      NextNodeId: b
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Rokoknya yang mana, Mas?"
+      NextNodeId: c
+      Requires: 0
+      Inspects: 0
+  - Id: a
+    CustomerLine: "Lho, saya sudah kepala tiga, Cak. Nih."
+    Choices:
+    - PlayerLine: "Maaf, Mas, prosedur."
+      NextNodeId: a1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Kok kelihatan muda, Mas?"
+      NextNodeId: a2
+      Requires: 0
+      Inspects: 0
+  - Id: a1
+    CustomerLine: "Iya, nggak apa-apa. Bagus malah, warungnya tertib."
+    Choices: []
+  - Id: a2
+    CustomerLine: "Hehe, makasih. Tapi beneran tua, anak saya sudah dua."
+    Choices: []
+  - Id: b
+    CustomerLine: "Antar makanan ke kos-kosan. Telat lima menit, dapat bintang satu."
+    Choices:
+    - PlayerLine: "Hati-hati, jangan ngebut."
+      NextNodeId: b1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Kopi dulu atau rokok dulu?"
+      NextNodeId: b2
+      Requires: 0
+      Inspects: 0
+  - Id: b1
+    CustomerLine: "Makanya butuh kopi sama rokok, Cak. Ngantuk dari subuh."
+    Choices: []
+  - Id: b2
+    CustomerLine: "Dua-duanya, Cak, cepat!"
+    Choices: []
+  - Id: c
+    CustomerLine: "Yang biasa, yang paling murah."
+    Choices:
+    - PlayerLine: "Ini, Mas."
+      NextNodeId: c1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Yang murah habis, tinggal yang mahal."
+      NextNodeId: c2
+      Requires: 0
+      Inspects: 0
+  - Id: c1
+    CustomerLine: "Sip. Berapa semuanya?"
+    Choices: []
+  - Id: c2
+    CustomerLine: "Waduh. Ya sudah, nggak apa-apa, ambil."
+    Choices: []
+  CorrectDecision: 0
+  CutsceneOnServe: {fileID: 0}
+  CutsceneOnRefuse: {fileID: 0}
+  FlagsOnServe: []
+  FlagsOnRefuse:
+  - ojol_ditolak
+  RequiredFlags: []
+  ForbiddenFlags: []
+  ServeLine: "Suwun, Cak! Besok mampir lagi."
+  RefuseLine: "Lho, salah saya apa? Ya sudah, beli di warung sebelah."
+  VoicePitch: 1
