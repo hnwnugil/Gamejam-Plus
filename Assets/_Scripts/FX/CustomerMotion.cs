@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 using WarungMadura.Core;
 using Random = UnityEngine.Random;
 
@@ -41,6 +42,9 @@ namespace WarungMadura.FX
         [SerializeField] private float _crossfadeIn = 0.25f;
         [Tooltip("Pembeli muncul dari sekian unit di bawah posisi aslinya.")]
         [SerializeField] private float _riseFrom = 0.12f;
+        [Tooltip("Dipanggil saat pembeli mulai terlihat (awal crossfade dari siluet). " +
+                 "Dipakai untuk memunculkan dialog dan suara pembeli.")]
+        [SerializeField] private UnityEvent _onShown;
 
         [Header("Diam")]
         [SerializeField] private int _bobPixels = 1;
@@ -170,6 +174,9 @@ namespace WarungMadura.FX
                 _arriveShadow.sprite = Frame(_frontWalk, t);
                 yield return null;
             }
+
+            // pembeli mulai terlihat: dialog dan suara boleh muncul
+            _onShown?.Invoke();
 
             // crossfade siluet -> pembeli, pembeli naik sedikit
             t = 0f;

@@ -23,6 +23,9 @@ namespace WarungMadura.Gameplay.Flow
         [SerializeField] private GameConfig _config;
         [SerializeField] private NightData[] _nights;          // urutan = malam 1..n
         [SerializeField] private CutscenePlayer _cutscenePlayer;
+        [Tooltip("Kesabaran pembeli baru berkurang setelah ReleasePatience() dipanggil (mis. oleh animasi " +
+                 "pembeli saat ia terlihat), paling lama sekian detik. 0 = langsung berkurang seperti biasa.")]
+        [SerializeField] private float _patienceHoldMax = 0f;
 
         private readonly GameState _state = new();
         private readonly PatienceTimer _patience = new();
@@ -30,6 +33,7 @@ namespace WarungMadura.Gameplay.Flow
         private readonly DialogueController _dialogue = new();
         private CustomerQueue _queue;
         private State _current = State.Menu;
+        private float _patienceHoldUntil;   // Time.time; selama belum lewat, kesabaran tidak berkurang
 
         public CustomerData Current { get; private set; }
         public float Patience01 => Current != null ? _patience.Value01 : 0f;
@@ -61,8 +65,12 @@ namespace WarungMadura.Gameplay.Flow
                 GameEvents.RaiseCustomerLeftImpatient(c);
                 return;
             }
+            if (Time.time < _patienceHoldUntil) return;   // pembeli belum terlihat
             _patience.Tick(Time.deltaTime);
         }
+
+        /// <summary>Mulai mengurangi kesabaran pembeli sekarang (dipanggil saat pembeli sudah terlihat).</summary>
+        public void ReleasePatience() => _patienceHoldUntil = 0f;
 
         // ---------- API untuk UI ----------
 
@@ -157,6 +165,7 @@ namespace WarungMadura.Gameplay.Flow
             }
             Current = c;
             _patience.Start(c.HasPatienceTimer ? _config.PatienceSeconds : 0f);   // 0 = sabar tanpa batas
+            _patienceHoldUntil = Time.time + Mathf.Max(0f, _patienceHoldMax);
             _inspection.Reset();
             _dialogue.Start(c);
             GameEvents.RaiseCustomerArrived(c);
