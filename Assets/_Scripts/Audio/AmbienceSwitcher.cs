@@ -30,9 +30,30 @@ namespace WarungMadura.Audio
         [SerializeField] private float _fadeIn = 2f;
         [SerializeField] private float _fadeOut = 1.5f;
 
+        [Header("Ducking saat pembeli bicara")]
+        [Tooltip("Pengali volume ambience saat voice berbunyi. 0.5 = setengah.")]
+        [SerializeField, Range(0f, 1f)] private float _duckLevel = 0.5f;
+        [SerializeField] private float _duckDown = 0.15f;   // detik untuk turun
+        [SerializeField] private float _duckUp = 0.5f;      // detik untuk naik kembali
+
         private float _level;            // 0..1, fade bersama untuk semua loop
         private float _nightMul = 1f;
+        private float _duckMul = 1f;
+        private bool _ducked;
         private Coroutine _fade;
+
+        /// <summary>Dipanggil VoiceBabble: true saat pembeli mulai bicara, false saat selesai.</summary>
+        public void SetDucked(bool ducked) => _ducked = ducked;
+
+        private void Update()
+        {
+            float target = _ducked ? _duckLevel : 1f;
+            if (Mathf.Approximately(_duckMul, target)) return;
+            float seconds = _ducked ? _duckDown : _duckUp;
+            float step = seconds > 0f ? Time.deltaTime * (1f - _duckLevel) / seconds : 1f;
+            _duckMul = Mathf.MoveTowards(_duckMul, target, step);
+            ApplyVolumes();
+        }
 
         private void Awake()
         {
@@ -98,7 +119,7 @@ namespace WarungMadura.Audio
         private void ApplyVolumes()
         {
             foreach (var loop in _loops)
-                if (loop.Source != null) loop.Source.volume = loop.Volume * _nightMul * _level;
+                if (loop.Source != null) loop.Source.volume = loop.Volume * _nightMul * _level * _duckMul;
         }
     }
 }
