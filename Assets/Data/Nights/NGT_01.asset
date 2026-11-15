@@ -22,5 +22,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: eec5ca4aa76cfe11b008a9eba0677d5d, type: 2}
   - {fileID: 11400000, guid: 2c93c8c2e511828bd1053e90d92109d0, type: 2}
   - {fileID: 11400000, guid: 20086fc616f78fca39e561c393cf941a, type: 2}
-  - {fileID: 11400000, guid: d6d0a8b7aaa20f6464fd70724b228f61, type: 2}
-  DepositTarget: 50000
+  DepositTarget: 30000

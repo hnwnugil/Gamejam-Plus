@@ -16,15 +16,13 @@ MonoBehaviour:
   DateText: "16 November 2026"
   Customers:
   - {fileID: 11400000, guid: 251a61d4bb34f44916c4c4e9b2b48ba9, type: 2}
-  - {fileID: 11400000, guid: 6352f6e6c7f651a3c6b5e4e26e03b0a4, type: 2}
   - {fileID: 11400000, guid: 5c3cb50160172c6a0932929f8e901248, type: 2}
   - {fileID: 11400000, guid: b83ee96da82c89354bb684eeafb09fc6, type: 2}
   - {fileID: 11400000, guid: 82ce469798b6db556f6829b82074afbd, type: 2}
   - {fileID: 11400000, guid: 8ba9d4a64b84ef65c5d24293ee488ee9, type: 2}
-  - {fileID: 11400000, guid: 0758f245a7e687a1eefceb5837cccc25, type: 2}
-  - {fileID: 11400000, guid: 640875ed134e661d8299c6659d77765c, type: 2}
+  - {fileID: 11400000, guid: d6d0a8b7aaa20f6464fd70724b228f61, type: 2}
   - {fileID: 11400000, guid: 8989a1f31e135f5b8d88e0ac855ebb0e, type: 2}
   - {fileID: 11400000, guid: 7e16e56b637951823074f8bacd7e8312, type: 2}
   - {fileID: 11400000, guid: ed46e286784979cfc04c44e45443326a, type: 2}
   - {fileID: 11400000, guid: eec5ca4aa76cfe11b008a9eba0677d5d, type: 2}
-  DepositTarget: 55000
+  DepositTarget: 50000

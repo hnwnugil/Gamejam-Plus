@@ -106,7 +106,7 @@ MonoBehaviour:
       NextNodeId: c1
       Requires: 0
       Inspects: 0
-    - PlayerLine: Tadi istri Bapak ke sini, ngutang beras.
+    - PlayerLine: Kemarin istri Bapak ke sini, ngutang beras.
       NextNodeId: c2
       Requires: 0
       Inspects: 0

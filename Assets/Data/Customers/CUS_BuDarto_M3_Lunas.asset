@@ -18,7 +18,7 @@ MonoBehaviour:
   Outfit: {fileID: 0}
   Expressions: []
   RequestText: Cak, ini bayar hutang kemarin. Suami saya akhirnya bawa gaji pulang.
-  Price: 95000
+  Price: 50000
   HasPatienceTimer: 0
   HasKTP: 1
   KtpAge: 24

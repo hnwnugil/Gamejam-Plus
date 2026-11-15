@@ -18,7 +18,7 @@ MonoBehaviour:
   Outfit: {fileID: 0}
   Expressions: []
   RequestText: Cak... beras dua kilo, minyak, sama gas melon. Tapi... boleh ngutang dulu? Suami belum gajian.
-  Price: 0
+  Price: -50000
   HasPatienceTimer: 0
   HasKTP: 1
   KtpAge: 24
@@ -42,7 +42,7 @@ MonoBehaviour:
       NextNodeId: b
       Requires: 0
       Inspects: 0
-    - PlayerLine: Totalnya sembilan puluh lima ribu, Bu.
+    - PlayerLine: Totalnya lima puluh ribu, Bu.
       NextNodeId: c
       Requires: 0
       Inspects: 0

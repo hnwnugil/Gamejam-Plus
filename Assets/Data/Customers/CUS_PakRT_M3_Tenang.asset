@@ -40,6 +40,7 @@ MonoBehaviour:
   ForbiddenFlags:
   - rokok_remaja
   - ibu_dihutangi
+  - topup_judol
   ServeLine: 
   RefuseLine: 
   VoicePitch: 1

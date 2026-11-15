@@ -18,7 +18,7 @@ MonoBehaviour:
   Outfit: {fileID: 0}
   Expressions: []
   RequestText: Cak... beras sekilo. Ngutang dulu, ya. Gaji... habis.
-  Price: 0
+  Price: -15000
   HasPatienceTimer: 0
   HasKTP: 1
   KtpAge: 23
@@ -38,7 +38,7 @@ MonoBehaviour:
       NextNodeId: a
       Requires: 0
       Inspects: 0
-    - PlayerLine: Istri Bapak juga ngutang kemarin.
+    - PlayerLine: Istri Bapak juga ngutang tempo hari.
       NextNodeId: b
       Requires: 0
       Inspects: 0

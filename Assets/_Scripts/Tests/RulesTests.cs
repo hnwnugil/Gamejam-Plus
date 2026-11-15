@@ -103,6 +103,11 @@ namespace WarungMadura.Tests
             Assert.AreEqual(5000, s.Money);
             Assert.IsTrue(s.Flags.Contains("b"));
             CollectionAssert.AreEqual(new[] { cutServe, cutRefuse }, s.PendingCutscenes);
+
+            // Utang = Price negatif: melayani mengurangi uang, boleh sampai minus.
+            c.Price = -8000;
+            DecisionResolver.Apply(s, c, Decision.Serve);
+            Assert.AreEqual(-3000, s.Money);
         }
 
         [Test]

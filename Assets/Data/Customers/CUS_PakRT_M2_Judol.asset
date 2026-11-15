@@ -39,7 +39,8 @@ MonoBehaviour:
   RequiredFlags:
   - topup_judol
   ForbiddenFlags:
-  - rokok_anak_sd
+  - rokok_remaja
+  - ibu_dihutangi
   ServeLine: 
   RefuseLine: 
   VoicePitch: 1

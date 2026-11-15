@@ -10,6 +10,7 @@ namespace WarungMadura.FX
     /// <summary>
     /// "Rasa" HUD, hanya visual:
     /// - Uang bertambah: panel uang membal, angka berkilau emas, teks "+Rp X" melayang naik lalu hilang.
+    /// - Uang berkurang (memberi utang): efek yang sama, tetapi merah dan teksnya "-Rp X".
     /// - Kesabaran pembeli menipis: bar kesabaran berdenyut dan isinya berkedip merah terang.
     /// Membaca kesabaran lewat ICustomerReader (GameManager); tidak mengubah state gameplay.
     /// </summary>
@@ -19,6 +20,7 @@ namespace WarungMadura.FX
         [SerializeField] private RectTransform _moneyPanel;
         [SerializeField] private TMP_Text _moneyText;
         [SerializeField] private Color _flashColor = new Color32(0xFF, 0xE0, 0x8A, 0xFF);
+        [SerializeField] private Color _lossColor = new Color32(0xFF, 0x4A, 0x3A, 0xFF);
         [SerializeField] private float _punchScale = 1.12f;
         [SerializeField] private float _punchTime = 0.3f;
         [Tooltip("Teks melayang \"+Rp X\". Kosong = tidak ada teks melayang.")]
@@ -76,14 +78,17 @@ namespace WarungMadura.FX
         {
             int delta = money - _lastMoney;
             _lastMoney = money;
-            if (delta <= 0) return;   // reset malam atau berkurang: tanpa efek
+            if (delta == 0) return;   // reset malam: tanpa efek
+            bool gain = delta > 0;
 
             if (_punch != null) StopCoroutine(_punch);
-            _punch = StartCoroutine(Punch());
-            if (_floatTemplate != null) StartCoroutine(FloatText("+Rp " + Format(delta)));
+            _punch = StartCoroutine(Punch(gain ? _flashColor : _lossColor));
+            if (_floatTemplate != null)
+                StartCoroutine(FloatText((gain ? "+Rp " : "-Rp ") + Format(Mathf.Abs(delta)),
+                                         gain ? _floatTemplate.color : _lossColor));
         }
 
-        private IEnumerator Punch()
+        private IEnumerator Punch(Color flash)
         {
             float t = 0f;
             while (t < _punchTime)
@@ -92,7 +97,7 @@ namespace WarungMadura.FX
                 float k = Mathf.Clamp01(t / _punchTime);
                 float bump = Mathf.Sin(k * Mathf.PI);                 // 0 -> 1 -> 0
                 if (_moneyPanel != null) _moneyPanel.localScale = _moneyScale * Mathf.Lerp(1f, _punchScale, bump);
-                if (_moneyText != null) _moneyText.color = Color.Lerp(_moneyColor, _flashColor, 1f - k);
+                if (_moneyText != null) _moneyText.color = Color.Lerp(_moneyColor, flash, 1f - k);
                 yield return null;
             }
             if (_moneyPanel != null) _moneyPanel.localScale = _moneyScale;
@@ -100,14 +105,13 @@ namespace WarungMadura.FX
             _punch = null;
         }
 
-        private IEnumerator FloatText(string text)
+        private IEnumerator FloatText(string text, Color c)
         {
             var label = Instantiate(_floatTemplate, _floatTemplate.transform.parent);
             label.gameObject.SetActive(true);
             label.text = text;
             var rt = (RectTransform)label.transform;
             Vector2 start = ((RectTransform)_floatTemplate.transform).anchoredPosition;
-            Color c = label.color;
             float t = 0f;
             while (t < _floatTime)
             {
