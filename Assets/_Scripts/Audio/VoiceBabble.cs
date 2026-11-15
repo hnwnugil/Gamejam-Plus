@@ -26,9 +26,22 @@ namespace WarungMadura.Audio
         [SerializeField] private float _minDuration = 0.4f;
         [SerializeField] private float _maxDuration = 3f;
         [SerializeField] private float _fadeOut = 0.08f;
+        [Tooltip("Tahan kalimat pembuka sampai SpeakPending() dipanggil, misalnya dari CustomerMotion " +
+                 "saat pembeli sudah terlihat (bukan saat masih siluet). Mati = langsung bicara.")]
+        [SerializeField] private bool _waitForShow;
+
+        [Header("Ending Dipecat Juragan: juragan mengomel tanpa henti")]
+        [SerializeField] private bool _scoldOnFired = true;
+        [SerializeField] private float _scoldDelay = 0.8f;
+        [SerializeField] private float _scoldPitch = 0.8f;                   // suara berat
+        [SerializeField, Range(0f, 1f)] private float _scoldVolume = 0.85f;
+        [SerializeField] private Vector2 _scoldPhrase = new Vector2(1.2f, 2.6f);   // lama satu omelan (detik)
+        [SerializeField] private Vector2 _scoldGap = new Vector2(0.25f, 0.7f);     // jeda tarik napas
 
         private AudioSource _src;
         private Coroutine _talk;
+        private CustomerData _pendingCustomer;
+        private string _pendingLine;
 
         private void Awake()
         {
@@ -45,6 +58,7 @@ namespace WarungMadura.Audio
             GameEvents.CustomerAnswered += OnAnswered;
             GameEvents.DecisionMade += OnDecision;
             GameEvents.CustomerLeftImpatient += OnLeft;
+            GameEvents.GameEnded += OnGameEnded;
         }
 
         private void OnDisable()
@@ -53,13 +67,65 @@ namespace WarungMadura.Audio
             GameEvents.CustomerAnswered -= OnAnswered;
             GameEvents.DecisionMade -= OnDecision;
             GameEvents.CustomerLeftImpatient -= OnLeft;
+            GameEvents.GameEnded -= OnGameEnded;
             Stop();
         }
 
-        private void OnArrived(CustomerData c) => Say(c, c != null ? c.RequestText : null);
+        private void OnArrived(CustomerData c)
+        {
+            string line = c != null ? c.RequestText : null;
+            if (!_waitForShow) { Say(c, line); return; }
+            Stop();
+            _pendingCustomer = c;
+            _pendingLine = line;
+        }
+
+        /// <summary>Ucapkan kalimat pembuka yang ditahan (dipanggil saat pembeli mulai terlihat).</summary>
+        public void SpeakPending()
+        {
+            if (_pendingLine == null) return;
+            var c = _pendingCustomer;
+            var line = _pendingLine;
+            _pendingCustomer = null;
+            _pendingLine = null;
+            Say(c, line);
+        }
         private void OnAnswered(CustomerData c, DialogueNode n) => Say(c, n != null ? n.CustomerLine : null);
-        private void OnDecision(CustomerData c, Decision d) => Stop();
-        private void OnLeft(CustomerData c) => Stop();
+        private void OnDecision(CustomerData c, Decision d) => StopAndForget();
+        private void OnLeft(CustomerData c) => StopAndForget();
+
+        private void OnGameEnded(EndingId id)
+        {
+            StopAndForget();
+            if (_scoldOnFired && id == EndingId.DipecatJuragan && _babble != null)
+                _talk = StartCoroutine(Scold());
+        }
+
+        // Omelan juragan berulang sampai scene ditinggalkan: frasa gibberish bersuara berat, jeda singkat.
+        private IEnumerator Scold()
+        {
+            if (_scoldDelay > 0f) yield return new WaitForSeconds(_scoldDelay);
+            while (true)
+            {
+                _src.clip = _babble;
+                _src.pitch = _scoldPitch + Random.Range(-_pitchJitter, _pitchJitter);
+                _src.volume = _scoldVolume;
+                _src.time = Random.Range(0f, _babble.length);
+                _src.Play();
+                yield return new WaitForSeconds(Random.Range(_scoldPhrase.x, _scoldPhrase.y));
+                if (_fadeOut > 0f)
+                    yield return SimpleTween.Run(_fadeOut, null, t => _src.volume = Mathf.Lerp(_scoldVolume, 0f, t));
+                _src.Stop();
+                yield return new WaitForSeconds(Random.Range(_scoldGap.x, _scoldGap.y));
+            }
+        }
+
+        private void StopAndForget()
+        {
+            _pendingCustomer = null;   // pembeli pergi sebelum sempat terlihat: jangan bicara lagi
+            _pendingLine = null;
+            Stop();
+        }
 
         private void Say(CustomerData c, string line)
         {
