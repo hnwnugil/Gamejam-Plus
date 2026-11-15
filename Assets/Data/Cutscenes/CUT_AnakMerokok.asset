@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbd084bde92bf524e8b179e18b22b8e2, type: 3}
   m_Name: CUT_AnakMerokok
   m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.CutsceneData
-  Background: {fileID: 0}
+  Background: {fileID: 21300000, guid: 24b9cbabeae7dbf4ea106a91b2ae7cfb, type: 3}
   Character: {fileID: 0}
-  Caption: "Di gang belakang, anak berseragam SD itu menyalakan rokok diam-diam."
+  Caption: Di gang belakang, anak berseragam SD itu menyalakan rokok diam-diam.
   Duration: 3
   IsBad: 1
   Stinger: {fileID: 0}
