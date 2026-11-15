@@ -55,6 +55,25 @@ namespace WarungMadura.Tests
         }
 
         [Test]
+        public void Queue_ForbiddenFlagPicksExactlyOneVariant()
+        {
+            var returning = Customer();
+            returning.RequiredFlags = new[] { "x" };
+            var filler = Customer();
+            filler.ForbiddenFlags = new[] { "x" };
+            var list = new[] { returning, filler };
+
+            var without = new CustomerQueue(list);
+            Assert.AreSame(filler, without.Next(new HashSet<string>()));
+            Assert.IsNull(without.Next(new HashSet<string>()));
+
+            var with = new CustomerQueue(list);
+            var flags = new HashSet<string> { "x" };
+            Assert.AreSame(returning, with.Next(flags));
+            Assert.IsNull(with.Next(flags), "varian lain tidak ikut muncul");
+        }
+
+        [Test]
         public void Queue_ToleratesNullListAndEntries()
         {
             Assert.IsNull(new CustomerQueue(null).Next(new HashSet<string>()));

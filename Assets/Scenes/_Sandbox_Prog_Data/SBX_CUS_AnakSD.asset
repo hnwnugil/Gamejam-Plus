@@ -19,6 +19,7 @@ MonoBehaviour:
   Expressions: []
   RequestText: Rokok satu bungkus... buat bapak saya.
   Price: 25000
+  HasPatienceTimer: 1
   HasKTP: 0
   KtpAge: 0
   KtpName: 

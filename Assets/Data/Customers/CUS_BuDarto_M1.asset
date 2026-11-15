@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89214d7b66a1d517ea54bb682768f1cc, type: 3}
+  m_Name: CUS_BuDarto_M1
+  m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.CustomerData
+  Id: CUS_BuDarto_M1
+  Body: {fileID: 21300000, guid: 757e1c6723d778a42b2e156ec036481a, type: 3}
+  Head: {fileID: 0}
+  Outfit: {fileID: 0}
+  Expressions: []
+  RequestText: "Cak... beras dua kilo, minyak, sama gas melon. Tapi... boleh ngutang dulu? Suami belum gajian."
+  Price: 0
+  HasKTP: 1
+  KtpAge: 36
+  KtpName: "Sumiati"
+  KtpBirth: "Pamekasan, 02-09-1990"
+  KtpAddress: "Gang Belakang RT 03 RW 02"
+  KtpPhoto: {fileID: 0}
+  Uniform: 0
+  PhoneScreen: {fileID: 0}
+  PhoneIsGambling: 0
+  PhoneApps: []
+  Dialogue:
+  - Id: root
+    CustomerLine: ""
+    Choices:
+    - PlayerLine: "Gajiannya kapan, Bu?"
+      NextNodeId: a
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Maaf, Bu, warung nggak terima hutang."
+      NextNodeId: b
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Totalnya sembilan puluh lima ribu, Bu."
+      NextNodeId: c
+      Requires: 0
+      Inspects: 0
+  - Id: a
+    CustomerLine: "Katanya minggu depan. Tapi sudah dua bulan katanya minggu depan terus."
+    Choices:
+    - PlayerLine: "Suaminya kerja apa, Bu?"
+      NextNodeId: a1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Anaknya berapa, Bu?"
+      NextNodeId: a2
+      Requires: 0
+      Inspects: 0
+  - Id: a1
+    CustomerLine: "Kuli bangunan. Akhir-akhir ini sering pulang subuh, uangnya entah ke mana."
+    Choices: []
+  - Id: a2
+    CustomerLine: "Dua, Cak. Yang kecil dari siang belum makan."
+    Choices: []
+  - Id: b
+    CustomerLine: "Saya tahu, Cak... Tapi sekali ini saja. Nanti saya bayar."
+    Choices:
+    - PlayerLine: "Nanti juragan marah, Bu."
+      NextNodeId: b1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Ada jaminan, Bu?"
+      NextNodeId: b2
+      Requires: 0
+      Inspects: 0
+  - Id: b1
+    CustomerLine: "Saya nggak minta banyak. Beras saja juga nggak apa-apa."
+    Choices: []
+  - Id: b2
+    CustomerLine: "Cuma ini... cincin kawin. Tapi jangan dijual, ya, Cak."
+    Choices: []
+  - Id: c
+    CustomerLine: "Iya, Cak... saya cuma pegang sepuluh ribu."
+    Choices:
+    - PlayerLine: "Kalau dikurangi, Bu?"
+      NextNodeId: c1
+      Requires: 0
+      Inspects: 0
+    - PlayerLine: "Nanti suami Ibu yang bayar?"
+      NextNodeId: c2
+      Requires: 0
+      Inspects: 0
+  - Id: c1
+    CustomerLine: "Beras sama gas saja, Cak. Minyaknya nggak usah."
+    Choices: []
+  - Id: c2
+    CustomerLine: "Iya... semoga. Saya sendiri nggak yakin."
+    Choices: []
+  CorrectDecision: 0
+  CutsceneOnServe: {fileID: 0}
+  CutsceneOnRefuse: {fileID: 11400000, guid: 41246c5f92dbc5e809dc8b9893a6c96c, type: 2}
+  FlagsOnServe:
+  - ibu_dihutangi
+  FlagsOnRefuse:
+  - ibu_ditolak
+  RequiredFlags: []
+  ForbiddenFlags: []
+  ServeLine: "Ya Allah, makasih, Cak. Saya pasti bayar, saya janji."
+  RefuseLine: "...Iya, Cak. Maaf ngerepotin."
+  VoicePitch: 1

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1d77d0c8d7c5d0cfb0f8ff23ec6e4cf, type: 3}
+  m_Name: NGT_01
+  m_EditorClassIdentifier: WarungMadura.Core::WarungMadura.Core.NightData
+  NightNumber: 1
+  DateText: "15 November 2026"
+  Customers:
+  - {fileID: 11400000, guid: 2b1b4a2964ca8aaf08c27f8d1f89f23c, type: 2}
+  - {fileID: 11400000, guid: 300d2ded858f3076979b6b2d95724134, type: 2}
+  - {fileID: 11400000, guid: ed46e286784979cfc04c44e45443326a, type: 2}
+  - {fileID: 11400000, guid: 8a7ad25581e4b958ec589e12d34c019f, type: 2}
+  - {fileID: 11400000, guid: eec5ca4aa76cfe11b008a9eba0677d5d, type: 2}
+  - {fileID: 11400000, guid: 2c93c8c2e511828bd1053e90d92109d0, type: 2}
+  - {fileID: 11400000, guid: 20086fc616f78fca39e561c393cf941a, type: 2}
+  - {fileID: 11400000, guid: d6d0a8b7aaa20f6464fd70724b228f61, type: 2}
+  DepositTarget: 50000

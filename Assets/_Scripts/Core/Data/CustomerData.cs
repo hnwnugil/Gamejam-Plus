@@ -10,6 +10,7 @@ namespace WarungMadura.Core
         public Sprite[] Expressions;               // 0 biasa, 1 curiga, 2 marah
         [TextArea] public string RequestText;      // kalimat pembuka
         public int Price;
+        public bool HasPatienceTimer;              // false = pembeli ini menunggu tanpa batas, bar kesabaran disembunyikan
 
         [Header("KTP")]
         public bool HasKTP;
@@ -35,6 +36,8 @@ namespace WarungMadura.Core
         public CutsceneData CutsceneOnServe, CutsceneOnRefuse;   // null = pembeli biasa
         public string[] FlagsOnServe, FlagsOnRefuse;
         public string[] RequiredFlags;             // muncul hanya jika semua flag ada
+        public string[] ForbiddenFlags;            // tidak muncul jika salah satu flag ada (varian kunjungan kembali)
+        [TextArea] public string ServeLine, RefuseLine;   // ucapan pembeli setelah keputusan; boleh kosong
         public float VoicePitch = 1f;              // dipakai Tech Art
     }
 }

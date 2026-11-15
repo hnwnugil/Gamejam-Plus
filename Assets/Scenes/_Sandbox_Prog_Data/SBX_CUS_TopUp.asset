@@ -19,6 +19,7 @@ MonoBehaviour:
   Expressions: []
   RequestText: Top-up saldo 50 ribu, Mas.
   Price: 50000
+  HasPatienceTimer: 1
   HasKTP: 1
   KtpAge: 22
   KtpName: Rudi Hartono

@@ -8,4 +8,7 @@ namespace WarungMadura.Core
 
     // Syarat sebuah pilihan dialog muncul: pemain harus menemukan sesuatu dulu.
     public enum DialogueCondition { None, KtpInspected, PhoneInspected, SuspiciousAppOpened }
+
+    // Pilihan dialog yang sekaligus memeriksa ("Boleh lihat KTP-nya?"). Sama dengan menekan tombol alat.
+    public enum DialogueInspect { None, KTP, Phone }
 }
