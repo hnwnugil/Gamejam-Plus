@@ -29,6 +29,8 @@ namespace WarungMadura.Audio
         [Tooltip("0 = WarungBerkah, 1 = LarisTapiRusak, 2 = DipecatJuragan")]
         [SerializeField] private AudioClip[] _endings = new AudioClip[3];
         [SerializeField, Range(0f, 1f)] private float _endingVolume = 0.9f;
+        [Tooltip("Pengali volume per ending (urutan sama dengan Endings) untuk menyamakan kekerasan file. Kosong = 1.")]
+        [SerializeField] private float[] _endingGain = { 1f, 1f, 1f };
 
         private AudioSource _radioSrc;
         private AudioSource _oneShotSrc;
@@ -88,7 +90,8 @@ namespace WarungMadura.Audio
         {
             FadeRadio(0f, _radioFadeOut, true);
             int i = (int)id;
-            PlayOnce(_endings != null && i >= 0 && i < _endings.Length ? _endings[i] : null, _endingVolume);
+            float gain = _endingGain != null && i >= 0 && i < _endingGain.Length ? _endingGain[i] : 1f;
+            PlayOnce(_endings != null && i >= 0 && i < _endings.Length ? _endings[i] : null, Mathf.Clamp01(_endingVolume * gain));
         }
 
         private void PlayOnce(AudioClip clip, float volume)

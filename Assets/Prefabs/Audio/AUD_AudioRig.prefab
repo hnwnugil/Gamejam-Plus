@@ -168,16 +168,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: WarungMadura.Audio::WarungMadura.Audio.MusicPlayer
   _musicGroup: {fileID: -6997762965036435121, guid: 3039c6e69c5aef6499b9eb54dca0d6b2, type: 2}
   _radio: {fileID: 8300000, guid: 1107ccc1bc8c41048aaf4791ad0ff37a, type: 3}
-  _radioVolume: 0.6
+  _radioVolume: 0.7
   _radioFadeIn: 1.5
   _radioFadeOut: 0.6
   _recapJingle: {fileID: 8300000, guid: 549bfe00b4d274c4d83c99912eaa9ee3, type: 3}
-  _jingleVolume: 0.9
+  _jingleVolume: 0.2
   _endings:
   - {fileID: 8300000, guid: 3bcf804344488424dac1c5ceb95690f3, type: 3}
-  - {fileID: 8300000, guid: e6db9301e9c73844b8d4b8279ab5fc97, type: 3}
+  - {fileID: 8300000, guid: c366ab1a7432b4c41b0d955a4986d955, type: 3}
   - {fileID: 8300000, guid: 111c00c807ea70442b97969184de2d03, type: 3}
-  _endingVolume: 0.9
+  _endingVolume: 1
+  _endingGain:
+  - 0.45
+  - 0.45
+  - 1
 --- !u!1 &5158499432819773859
 GameObject:
   m_ObjectHideFlags: 0
@@ -329,3 +333,9 @@ MonoBehaviour:
   _maxDuration: 3
   _fadeOut: 0.08
   _waitForShow: 0
+  _scoldOnFired: 1
+  _scoldDelay: 0.8
+  _scoldPitch: 0.8
+  _scoldVolume: 0.35
+  _scoldPhrase: {x: 1.2, y: 2.6}
+  _scoldGap: {x: 0.25, y: 0.7}

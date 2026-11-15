@@ -29,7 +29,7 @@ AudioMixerSnapshotController:
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: 8391261b2147d9745a9d80a3bf500abb
   m_FloatValues:
-    4ec0207b23bd71d4db4dee97ffd3c249: -10
+    4ec0207b23bd71d4db4dee97ffd3c249: 0
     cff7e98df00c21a4086b575806c48c9f: -20
     f128619d73785d341b968adfb2b7ab60: 6
   m_TransitionOverrides: {}
@@ -150,6 +150,7 @@ AudioMixerSnapshotController:
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: b9478537a80f577408cc1ac5598814d5
   m_FloatValues:
+    4ec0207b23bd71d4db4dee97ffd3c249: 10
     f128619d73785d341b968adfb2b7ab60: 6
   m_TransitionOverrides: {}
 --- !u!244 &97248621544387346
