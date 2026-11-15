@@ -26,7 +26,7 @@ namespace WarungMadura.Audio
         [SerializeField] private AudioMixerGroup _ambienceGroup;
         [SerializeField] private Loop[] _loops;
         [Tooltip("Pengali volume per malam: elemen 0 = malam 1, dst. Kosong = 1.")]
-        [SerializeField] private float[] _nightVolume = { 1f, 1f, 0.8f };
+        [SerializeField] private float[] _nightVolume = { 1f, 1f, 1f };
         [SerializeField] private float _fadeIn = 2f;
         [SerializeField] private float _fadeOut = 1.5f;
 

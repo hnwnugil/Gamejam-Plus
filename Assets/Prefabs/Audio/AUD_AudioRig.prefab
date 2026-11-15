@@ -49,7 +49,7 @@ MonoBehaviour:
   _cutscene: {fileID: -2701587965300282085, guid: 3039c6e69c5aef6499b9eb54dca0d6b2, type: 2}
   _badStinger: {fileID: 8300000, guid: f7d613e60efb7ed498defe16d70fcfe0, type: 3}
   _goodStinger: {fileID: 0}
-  _stingerVolume: 1
+  _stingerVolume: 0.5
   _toCutscene: 0.4
   _toDefault: 0.8
   _releaseDelay: 0.1
@@ -225,15 +225,15 @@ MonoBehaviour:
   _ambienceGroup: {fileID: -2241492229055284952, guid: 3039c6e69c5aef6499b9eb54dca0d6b2, type: 2}
   _loops:
   - Clip: {fileID: 8300000, guid: 0684ac15816e95d4c8501269b6e2f842, type: 3}
-    Volume: 0.5
+    Volume: 0.25
   - Clip: {fileID: 8300000, guid: 0f061bdea219f234b9a1fdd0a88742f6, type: 3}
-    Volume: 0.8
+    Volume: 0.4
   - Clip: {fileID: 8300000, guid: 842f49c1f79486b40a3d903e3cda8d45, type: 3}
-    Volume: 0.05
+    Volume: 0.025
   _nightVolume:
   - 1
   - 1
-  - 0.8
+  - 1
   _fadeIn: 2
   _fadeOut: 1.5
   _duckLevel: 0.5
