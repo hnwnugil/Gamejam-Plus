@@ -1,0 +1,73 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>EP 1 — Dari Ide ke GDD dengan LLM</title>
+<link rel="stylesheet" href="slides.css">
+
+<!-- 0:00 hook + judul (juga thumbnail) -->
+<section class="s title"><img class="bg px" src="../../../Screenshots/_Sandbox_TechArt 1_20261117_151510.png">
+  <div class="txt"><span class="ep">EP 1</span><h1>Dari Ide ke GDD dengan LLM</h1><p class="sub">Merancang game warung Madura bersama AI</p></div>
+  <p class="game"><b>The Maduras</b> · Bikin Game dengan Generative AI</p></section>
+
+<!-- 0:20 tim -->
+<section class="s"><p class="kicker">EP 1 · 0:20 · Tim</p><h2>Tiga orang, empat bagian GenAI</h2>
+  <div class="team">
+    <div><img class="px" src="../../../Assets/Art/Characters/Orang8.png"><p class="n">Hilmi Nugraha Wirasaputra</p><p class="r">Programmer</p></div>
+    <div><img class="px" src="../../../Assets/Art/Characters/Orang2.png"><p class="n">M. Farrel Dwi Aditra</p><p class="r">Musik &amp; Audio</p></div>
+    <div><img class="px" src="../../../Assets/Art/Characters/Orang6.png"><p class="n">Tegar Rachmadi</p><p class="r">2D Artist</p></div>
+  </div>
+  <p class="foot">Awalnya game jam 48 jam · tema <b>Roots &amp; Legends</b> dan <b>Small Actions, Big Impact</b></p></section>
+
+<!-- 1:00 konsep -->
+<section class="s"><p class="kicker">EP 1 · 1:00 · Konsep</p><h2>Jaga warung semalam, terima akibatnya besok</h2>
+  <div class="mid"><div class="steps">
+    <div class="step"><span class="n">1</span><b>Pembeli datang</b>Pak RT, ojol, anak SD, ibu yang mau ngutang…</div>
+    <div class="step"><span class="n">2</span><b>Periksa</b>Minta KTP atau lihat HP. Setiap pemeriksaan memakan kesabaran.</div>
+    <div class="step"><span class="n">3</span><b>Layani / Tolak</b>Tidak ada yang bilang mana yang benar.</div>
+    <div class="step"><span class="n">4</span><b>Akibat</b>Muncul sebagai cutscene setelah warung tutup.</div>
+  </div></div>
+  <p class="foot">Satu-satunya angka di layar: <b>uang</b>. Tidak ada meter moral.</p></section>
+
+<!-- 2:00 GDD dengan LLM -->
+<section class="s"><p class="kicker">EP 1 · 2:00 · GDD dengan LLM</p><h2>Prompt awal vs prompt final</h2>
+  <div class="mid"><div class="row">
+    <div class="card bad"><h3>Awal</h3>
+      <p class="prompt">"buatkan GDD game tentang warung madura"</p>
+      <p class="arrowline">→ level, toko upgrade, meter moral. Generik, persis yang tidak kami mau.</p></div>
+    <div class="card good"><h3>Final</h3>
+      <p class="prompt">"Susun GDD ringkas untuk game jam <mark>48 jam</mark>, tim kecil, <mark>Unity 2D, WebGL</mark>. Gameplay ala Papers, Please: cek KTP/HP, Layani atau Tolak. <mark>Tidak ada meter moral</mark>; akibat hanya lewat <mark>cutscene akhir shift</mark>. Sertakan 3 ending dan <mark>urutan fitur yang dipotong</mark>."</p></div>
+  </div>
+  </div><p class="foot">Kuncinya: beri <b>batasan</b>, bukan cuma ide.</p></section>
+
+<!-- 3:30 AGENTS.md -->
+<section class="s"><p class="kicker">EP 1 · 3:30 · AGENTS.md</p><h2>GDD jadi spesifikasi untuk AI</h2>
+  <div class="mid"><div class="row">
+    <div class="card info"><h3>Batas wilayah</h3><p>Siapa memegang folder apa. AI tidak mengubah milik anggota lain.</p></div>
+    <div class="card info"><h3>Kontrak event</h3><p><code>GameEvents</code> tidak boleh diganti. Gameplay mengirim, yang lain mendengar.</p></div>
+    <div class="card info"><h3>Tabel state</h3><p>NightStart → Customer → ShiftEnd → Deposit → Cutscenes → Ending.</p></div>
+  </div>
+  </div><p class="foot"><b>657 baris</b>, dibaca otomatis oleh Claude Code di <b>setiap</b> sesi.</p></section>
+
+<!-- 4:45 pipeline -->
+<section class="s"><p class="kicker">EP 1 · 4:45 · Pipeline</p><h2>Pipeline AI kami</h2>
+  <div class="flow grow">
+    <div class="box"><b>Ide</b>Tema jam: Roots &amp; Legends, Small Actions Big Impact</div>
+    <div class="arrow">→</div>
+    <div class="lanes">
+      <div class="lane lb"><span class="tag">b</span><div><b>Claude</b>: GDD, naskah dialog 3 lapis, flag lintas malam <em>→ sunting manual</em></div></div>
+      <div class="lane la"><span class="tag">a</span><div><b>ChatGPT</b>: referensi sprite, UI, cutscene <em>→ tracing pixel art di Aseprite</em></div></div>
+      <div class="lane lc"><span class="tag">c</span><div><b>ElevenLabs</b> + <b>Suno</b>: SFX, ambience, suara, musik <em>→ potong, loop, level</em></div></div>
+      <div class="lane ld"><span class="tag">d</span><div><b>Claude Code</b> + MCP for Unity: kode dari <code>AGENTS.md</code> <em>→ EditMode test</em></div></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box unity"><b>Unity 6</b>Sprite Atlas, prefab, data ScriptableObject<br><br><b>WebGL</b>itch.io</div>
+  </div></section>
+
+<!-- 5:30 gaya visual -->
+<section class="s"><p class="kicker">EP 1 · 5:30 · Gaya visual</p><h2>Pixel art, malam hangat, lampu neon</h2>
+  <div class="mid"><div class="sprites">
+    <img class="px" src="../../../Assets/Art/Characters/Orang8.png"><img class="px" src="../../../Assets/Art/Characters/Orang2.png">
+    <img class="px" src="../../../Assets/Art/Characters/Orang1.png"><img class="px" src="../../../Assets/Art/Characters/Orang3.png">
+    <img class="px" src="../../../Assets/Art/Characters/Orang5.png"><img class="px" src="../../../Assets/Art/Characters/Orang4.png">
+    <img class="px" src="../../../Assets/Art/Characters/Orang6.png"><img class="px" src="../../../Assets/Art/Characters/Orang7.png">
+  </div></div>
+  <p class="foot">Episode 2: referensinya dibuat dengan <b>AI</b>, lalu semuanya di-<b>tracing</b> dengan tangan.</p></section>

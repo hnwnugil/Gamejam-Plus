@@ -1,0 +1,94 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>EP 2 — AI Buat Referensi, Tangan yang Menyelesaikan</title>
+<link rel="stylesheet" href="slides.css">
+<style>
+.assets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; }
+.assets figure { background: var(--panel); border-radius: 22px; padding: 26px; text-align: center; font-size: 30px; }
+.assets img { width: 100%; height: 230px; object-fit: contain; margin-bottom: 16px; }
+.assets figcaption b { font: 36px Bree; font-weight: normal; display: block; color: var(--amber); }
+.fill { flex: 1; display: grid; grid-template-columns: 1fr 520px; gap: 60px; align-items: center; }
+.fill img { width: 520px; height: 520px; background: var(--panel); border-radius: 24px; }
+.check { list-style: none; padding: 0; font-size: 38px; line-height: 1.5; }
+.check li { margin-bottom: 18px; } .check li::before { content: '✓ '; color: var(--c); }
+</style>
+
+<!-- 0:00 judul + hook (juga thumbnail) -->
+<section class="s title"><img class="bg px" src="../../../Assets/Art/Cutscenes/CUT_GajiHabis.png">
+  <div class="txt"><span class="ep">EP 2</span><h1>AI Buat Referensi, Tangan yang Menyelesaikan</h1><p class="sub">Sprite, UI, dan audio dengan ChatGPT, ElevenLabs, Suno</p></div>
+  <p class="game"><b>The Maduras</b> · Bikin Game dengan Generative AI</p></section>
+
+<!-- 0:20 daftar aset -->
+<section class="s"><p class="kicker">EP 2 · 0:20 · Kebutuhan aset</p><h2>Semua harus satu gaya</h2>
+  <div class="mid"><div class="assets">
+    <figure><img class="px" src="../../../Assets/Art/Characters/Orang3.png"><figcaption><b>8 pembeli</b>× 3 ekspresi</figcaption></figure>
+    <figure><img class="px" src="../../../Assets/Art/Cutscenes/CUT_IbuMenangis.png"><figcaption><b>Cutscene</b>ilustrasi akibat</figcaption></figure>
+    <figure><img class="px" src="../../../Assets/Art/UI/UI UX_/KTP/KTP Hartono rian.png"><figcaption><b>KTP</b>asli &amp; palsu</figcaption></figure>
+    <figure><img class="px" src="../../../Assets/Art/UI/UI UX_/UI_/Lihat KTP.png"><figcaption><b>UI</b>tombol, HP, HUD</figcaption></figure>
+  </div></div></section>
+
+<!-- 1:00 template prompt karakter -->
+<section class="s"><p class="kicker">EP 2 · 1:00 · Prompt karakter</p><h2>Satu template, ganti satu bagian</h2>
+  <div class="mid"><div class="row">
+    <div class="card bad" style="flex:none"><h3>Awal</h3>
+      <p class="prompt">"indonesian mom character pixel art"</p>
+      <p class="arrowline">→ seluruh badan, gaya beda-beda, pixel blur</p></div>
+    <div class="card good" style="grid-column: span 2"><h3>Template final</h3>
+      <p class="prompt">"Character bust reference, <mark>front-facing, shoulders up</mark>, centered, <mark>plain white background</mark>. Chibi proportions, thick dark outline, flat shading. <mark>[karakter]</mark>. <mark>Same framing, head size and position</mark> for every character."</p>
+      <p class="arrowline">Ekspresi: "same character, same pose, <b style="color:var(--amber);font-weight:normal">only change the facial expression</b>"</p></div>
+  </div></div></section>
+
+<!-- 2:30 saat AI gagal -->
+<section class="s"><p class="kicker">EP 2 · 2:30 · Saat AI gagal</p><h2>Ditolak, atau hurufnya rusak</h2>
+  <div class="mid"><div class="row">
+    <div class="card bad"><h3>Prompt ditolak</h3><p>Gambar anak SD merokok melanggar kebijakan tool.</p>
+      <p class="arrowline">→ Minta suasana &amp; pose saja (gang, wajah tertutup topi). Rokok dan asap digambar manual.</p></div>
+    <div class="card bad"><h3>Teks rusak</h3><p>Papan nama sekolah jadi huruf acak.</p>
+      <p class="arrowline">→ Minta <i>"blank sign, no text"</i>, tulisan "SDN 1 ANGOP" dibuat manual.</p></div>
+  </div></div></section>
+
+<!-- 3:15 tracing -->
+<section class="s"><p class="kicker">EP 2 · 3:15 · Tracing di Aseprite</p><h2>Gambar AI tidak pernah masuk game</h2>
+  <div class="fill">
+    <div class="steps" style="grid-auto-flow:row;gap:22px">
+      <div class="tl" style="gap:22px">
+        <div><span class="n">1</span>Referensi AI di layer bawah, opacity 30%</div>
+        <div><span class="n">2</span>Outline 1 piksel, kanvas kecil</div>
+        <div><span class="n">3</span>Isi warna dengan palet terbatas yang sama untuk semua karakter</div>
+        <div><span class="n">4</span>Pecah jadi body, head, outfit, ekspresi dengan pivot sama</div>
+      </div>
+    </div>
+    <img class="px" src="../../../Assets/Art/Characters/Orang1.png">
+  </div></section>
+
+<!-- 4:45 audio ElevenLabs -->
+<section class="s"><p class="kicker">EP 2 · 4:45 · ElevenLabs</p><h2>Deskripsikan bunyinya secara fisik</h2>
+  <div class="mid"><div class="row">
+    <div class="card bad" style="flex:none"><h3>Awal</h3><p class="prompt">"lamp buzz"</p><p class="arrowline">→ terdengar seperti efek sci-fi</p></div>
+    <div class="card good" style="grid-column: span 2"><h3>Final</h3>
+      <p class="prompt">"Seamless loop, 30 seconds: <mark>quiet 50 Hz electrical hum</mark> of an <mark>old fluorescent tube lamp in a small shop at night</mark>, occasional faint flicker crackle, close mic, no music, no voices."</p></div>
+  </div>
+  <div class="card info" style="margin-top:40px"><b style="font-family:Bree;font-weight:normal;color:var(--a)">Suara pembeli:</b> bukan kalimat bahasa Indonesia (logatnya aneh), tapi <i>"gibberish mumbling, no real words"</i>, satu suara per karakter.</div>
+  </div></section>
+
+<!-- 6:30 Suno + Audacity -->
+<section class="s"><p class="kicker">EP 2 · 6:30 · Suno + Audacity</p><h2>Musik radio dangdut koplo</h2>
+  <div class="mid"><div class="row">
+    <div class="card bad" style="flex:none"><h3>Awal</h3><p class="prompt">"dangdut koplo song"</p><p class="arrowline">→ ada vokal, terlalu ramai untuk latar</p></div>
+    <div class="card good" style="grid-column: span 2"><h3>Final</h3>
+      <p class="prompt">"<mark>Instrumental</mark> dangdut koplo, 128 BPM, kendang koplo groove, suling bamboo flute, <mark>lo-fi AM radio sound from a small speaker</mark>, background music, <mark>no vocals</mark>."</p></div>
+  </div>
+  <div class="tags" style="margin-top:40px;font-size:30px"><span>Potong jadi loop 28 detik</span><span>Crossfade di titik ulang</span><span>Level disamakan dengan mix</span></div>
+  </div></section>
+
+<!-- 7:15 import Unity -->
+<section class="s"><p class="kicker">EP 2 · 7:15 · Import ke Unity</p><h2>Supaya pixel tetap tajam dan suara pas</h2>
+  <div class="fill">
+    <ul class="check">
+      <li>Sprite: Filter Mode <b>Point</b>, Compression <b>None</b></li>
+      <li>Sprite sheet di-slice, dikemas ke <b>Sprite Atlas</b> untuk WebGL</li>
+      <li>Audio: <b>Normalize</b> dimatikan</li>
+      <li>Level audio disamakan dengan mix lama</li>
+    </ul>
+    <img class="px shot" src="../../../Screenshots/screenshot-20261117-151401.png">
+  </div></section>

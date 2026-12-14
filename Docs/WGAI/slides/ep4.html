@@ -1,0 +1,62 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>EP 4 — Playthrough &amp; Refleksi</title>
+<link rel="stylesheet" href="slides.css">
+<style>
+.night { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1; }
+.night .big { font-size: 170px; color: var(--amber); }
+.night p { font-size: 44px; margin-top: 10px; }
+.dim::after { content: ''; position: absolute; inset: 0; background: rgba(10,14,34,.72); }
+.end-ok { border-color: var(--c); } .end-ok h3 { color: var(--c); }
+.end-mid { border-color: var(--amber); } .end-mid h3 { color: var(--amber); }
+.end-bad { border-color: var(--rust); } .end-bad h3 { color: var(--rust); }
+.col .rule { font-size: 28px; color: var(--mute); margin-top: 24px; }
+</style>
+
+<!-- 0:00 judul (juga thumbnail) -->
+<section class="s title"><img class="bg px" src="../../../Assets/Art/Cutscenes/CUT_IbuMenangis.png">
+  <div class="txt"><span class="ep">EP 4</span><h1>Playthrough &amp; Refleksi</h1><p class="sub">Apa yang AI bisa, dan apa yang tidak</p></div>
+  <p class="game"><b>The Maduras</b> · Bikin Game dengan Generative AI</p></section>
+
+<!-- 0:00 kartu pembuka playthrough -->
+<section class="s title dim"><img class="bg px" src="../../../Screenshots/_Sandbox_TechArt 1_20261117_151510.png">
+  <div class="night"><span class="big">Malam 1</span><p>Playthrough tanpa potong</p></div></section>
+
+<!-- 2:30 tiga ending -->
+<section class="s"><p class="kicker">EP 4 · 2:30 · Ending</p><h2>Tiga ending</h2>
+  <div class="mid"><div class="cols">
+    <div class="col end-ok"><h3>Warung Berkah</h3><p>Bertahan 3 malam dengan sedikit akibat buruk.</p><p class="rule">cutscene buruk ≤ 2</p></div>
+    <div class="col end-mid"><h3>Laris tapi Rusak</h3><p>Uang cukup, tapi kampung yang menanggung akibatnya.</p><p class="rule">cutscene buruk &gt; 2</p></div>
+    <div class="col end-bad"><h3>Dipecat Juragan</h3><p>Terlalu sering menolak, setoran tidak cukup.</p><p class="rule">setoran kurang 2 kali</p></div>
+  </div></div></section>
+
+<!-- 3:00 refleksi -->
+<section class="s"><p class="kicker">EP 4 · 3:00 · Refleksi</p><h2>Refleksi</h2>
+  <div class="mid"><div class="cols">
+    <div class="col ok"><h3>Yang berhasil</h3><ul>
+      <li>Spesifikasi tertulis (<code>AGENTS.md</code>) membuat AI konsisten lintas sesi</li>
+      <li>Logika game selesai kurang dari sehari</li>
+      <li>Test menjadi jaring pengaman kode AI</li>
+      <li>MCP: AI membaca Console &amp; scene langsung</li></ul></div>
+    <div class="col lim"><h3>Limitasi</h3><ul>
+      <li>AI tidak melihat apa yang dilihat pemain</li>
+      <li>"Selesai" sebelum terbukti: selalu minta bukti</li>
+      <li>Pixel art AI tidak konsisten → tetap di-tracing</li>
+      <li>Logat Madura dangkal, perlu disunting</li></ul></div>
+    <div class="col eth"><h3>Etika</h3><ul>
+      <li>Gambar AI hanya referensi; karya final buatan artist</li>
+      <li>Merek &amp; logo diganti versi fiktif</li>
+      <li>Rokok anak &amp; judol ditampilkan sebagai akibat</li>
+      <li>Penggunaan AI dicantumkan terbuka</li></ul></div>
+  </div></div></section>
+
+<!-- 4:15 penutup -->
+<section class="s"><div class="end">
+  <div><p class="quote">AI memindahkan kerja kita dari <em>mengetik</em> ke <em>merancang dan menguji</em>.</p>
+    <div class="links">
+      <p class="link"><span>Main gratis</span>nugil.itch.io/the-maduras</p>
+      <p class="link"><span>Source code</span>github.com/hnwnugil/Gamejam-Plus</p>
+      <p class="link"><span>Prompt Log Book</span>Docs/WGAI/PromptLogBook.pdf</p>
+    </div></div>
+  <img class="px shot" src="../../../Screenshots/_Sandbox_TechArt 1_20261117_151510.png" style="width:520px;height:520px">
+</div></section>

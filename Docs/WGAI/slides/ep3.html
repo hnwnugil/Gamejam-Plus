@@ -1,0 +1,95 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>EP 3 — Coding Bareng Claude Code</title>
+<link rel="stylesheet" href="slides.css">
+<style>
+.tests { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; font-size: 32px; }
+.tests div { background: var(--panel); border-radius: 16px; padding: 20px 28px; }
+.tests div::before { content: '✓ '; color: var(--c); font-weight: 700; }
+.mod.sm { min-width: 0; height: 160px; font-size: 39px; padding: 0 22px; }
+.sm-chain { gap: 10px; flex-wrap: nowrap; }
+.chain .arrow.sm { font-size: 38px; }
+</style>
+
+<!-- 0:00 judul + hook (juga thumbnail) -->
+<section class="s title"><img class="bg px" src="../../../Screenshots/screenshot-20261117-151401.png">
+  <div class="txt"><span class="ep">EP 3</span><h1>Coding Bareng Claude Code</h1><p class="sub">Dari spesifikasi ke game jalan, termasuk saat AI gagal</p></div>
+  <p class="game"><b>The Maduras</b> · Bikin Game dengan Generative AI</p></section>
+
+<!-- 0:20 arsitektur -->
+<section class="s"><p class="kicker">EP 3 · 0:20 · Arsitektur</p><h2>Arsitektur satu arah</h2>
+  <div class="mid">
+    <div class="chain">
+      <div class="mod">UI<small>HUD, kartu KTP/HP</small></div><div class="arrow">→</div>
+      <div class="mod">Gameplay<small>GameManager, aturan</small></div><div class="arrow">→</div>
+      <div class="mod hot">Core<small>GameEvents, data</small></div><div class="arrow">←</div>
+      <div class="mod">FX · Audio<small>efek, suara</small></div>
+    </div>
+    <div class="legend" style="margin-top:90px"><p><b>Gameplay</b> hanya <i>mengirim</i> event</p><p><b>FX, Audio, UI</b> hanya <i>mendengar</i></p><p>Assembly yang tidak saling kenal: AI tidak bisa "curang"</p></div>
+  </div></section>
+
+<!-- 1:30 state machine -->
+<section class="s"><p class="kicker">EP 3 · 1:30 · Claude Code + AGENTS.md</p><h2>GameManager: satu state machine</h2>
+  <div class="mid">
+    <div class="chain sm-chain">
+      <div class="mod sm hot">NightStart</div><div class="arrow sm">→</div>
+      <div class="mod sm">Customer</div><div class="arrow sm">→</div>
+      <div class="mod sm">ShiftEnd</div><div class="arrow sm">→</div>
+      <div class="mod sm">Deposit</div><div class="arrow sm">→</div>
+      <div class="mod sm">Cutscenes</div><div class="arrow sm">→</div>
+      <div class="mod sm hot">Ending</div>
+    </div>
+    <p class="mute" style="text-align:center;font-size:32px;margin-top:26px">Cutscenes kembali ke NightStart sampai malam terakhir · setoran kurang 2× langsung ke Ending</p>
+  </div>
+  <p class="foot">Aturan (antrean, kesabaran, keputusan, ending) ditulis sebagai <b>kelas C# biasa</b>, bukan MonoBehaviour.</p></section>
+
+<!-- 3:00 test -->
+<section class="s"><p class="kicker">EP 3 · 3:00 · EditMode test</p><h2>8 test, tanpa membuka scene</h2>
+  <div class="mid"><div class="tests">
+    <div>Pembeli muncul hanya jika flag-nya ada</div>
+    <div>Varian pembeli terpilih tepat satu</div>
+    <div>Layani: uang, flag, cutscene bertambah</div>
+    <div>Tolak: uang tidak bertambah</div>
+    <div>Ending: ambang inklusif, dipecat di batas gagal</div>
+    <div>Kesabaran habis; 0 = sabar tanpa batas</div>
+    <div>Dialog bercabang membuka pilihan sesuai syarat</div>
+    <div>Tiap alat periksa hanya sekali per pembeli</div>
+  </div></div>
+  <p class="foot">Setiap kali AI mengubah kode, <b>test</b> yang membuktikan aturannya tidak rusak.</p></section>
+
+<!-- 3:45 konten + dialog -->
+<section class="s"><p class="kicker">EP 3 · 3:45 · Konten &amp; dialog</p><h2>Konten di data, bukan di kode</h2>
+  <div class="mid"><div class="row">
+    <div class="card info"><h3>Lewat Inspector</h3><ul class="pts" style="font-size:34px">
+      <li>Harga, umur di KTP, seragam</li><li>Flag dipilih dari dropdown (tidak bisa salah ketik)</li><li>Satu <code>CUS_*.asset</code> per kunjungan</li></ul></div>
+    <div class="card good"><h3>Aturan prompt dialog (Claude)</h3><ul class="pts" style="font-size:34px">
+      <li>3 lapis: 3 pilihan → 2 → penutup</li><li>Tanda <code>[cek KTP]</code> / <code>[cek HP]</code></li><li>Maks. 20 kata per kalimat</li><li><b>Pembeli tidak boleh menilai pemain</b></li></ul></div>
+  </div></div></section>
+
+<!-- 5:00 studi kasus bug -->
+<section class="s"><p class="kicker">EP 3 · 5:00 · Saat AI gagal</p><h2>Bug "utang tidak mengurangi uang"</h2>
+  <div class="mid"><div class="tl">
+    <div><span class="n">1</span><span>"buatkan event utang mengurangi duit…" <em>→ AI: sudah beres</em></span></div>
+    <div class="fail"><span class="n">2</span><span>"mana kok g berkurang" · "masih g ngurang pak" <em>→ AI tidak bisa mereproduksi</em></span></div>
+    <div><span class="n">3</span><span>"main di scene TechArt, Bu Darto malam 1, HUD kanan atas" <em>+ AI mengamati Editor lewat MCP</em></span></div>
+    <div class="win"><span class="n">4</span><span>Logika benar; yang hilang <b>efek visual saat uang turun</b> <em>→ tambah "-Rp" melayang</em></span></div>
+  </div></div>
+  <p class="foot">Laporan bug ke AI harus sejelas laporan bug ke manusia: <b>langkah reproduksi</b>.</p></section>
+
+<!-- 7:15 prompt yang baik -->
+<section class="s"><p class="kicker">EP 3 · 7:15 · Prompt yang baik</p><h2>Sebut nama konkret</h2>
+  <div class="mid"><div class="row">
+    <div class="card bad"><h3>Kabur</h3><p class="prompt">"timer kesabaran untuk beberapa pembeli saja"</p><p class="arrowline">→ AI harus menebak siapa</p></div>
+    <div class="card good"><h3>Konkret</h3><p class="prompt">"sistem waktu di beberapa orang saja: <mark>Driver Ojol, Anak SD, dan Mahasiswa</mark>"</p>
+      <p class="arrowline">→ checkbox <code>HasPatienceTimer</code> di data, bukan if-else nama karakter</p></div>
+  </div></div></section>
+
+<!-- 8:30 build -->
+<section class="s"><p class="kicker">EP 3 · 8:30 · Build</p><h2>WebGL ke itch.io</h2>
+  <div class="mid"><div class="steps">
+    <div class="step"><span class="n">1</span><b>Build Profiles</b>Web, scene Menu (0) dan Main (1)</div>
+    <div class="step"><span class="n">2</span><b>Build</b>Folder berisi <code>index.html</code></div>
+    <div class="step"><span class="n">3</span><b>Zip</b>Isi folder, bukan foldernya</div>
+    <div class="step"><span class="n">4</span><b>itch.io</b>Kind: HTML · "played in the browser"</div>
+  </div></div>
+  <p class="foot">Main gratis: <b>nugil.itch.io/the-maduras</b></p></section>

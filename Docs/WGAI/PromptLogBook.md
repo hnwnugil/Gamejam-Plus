@@ -1,6 +1,6 @@
 # AI Prompt Log Book — *The Maduras*
 
-**Project Generative AI for Game** · Kelompok: `[ISI]` · Tanggal: `[ISI]`
+**Project Generative AI for Game** · Kelompok: `[ISI]` · 14 Desember 2026
 
 | | |
 |---|---|
@@ -41,7 +41,7 @@ Ide + tema jam ──► LLM (GDD, AGENTS.md, naskah dialog)
    Image AI (a)   ScriptableObject    Claude Code (d)
    → referensi →  (.asset via Inspector) → kode + test
    tracing artist       │                  │
-          └──────► Unity (Sprite Atlas, Prefab, Main.unity) ◄── Audio AI (c) → potong/loop/normalisasi
+          └──────► Unity (Sprite Atlas, Prefab, Main.unity) ◄── Audio AI (c)
                                    │
                                Build WebGL → itch.io
 ```
@@ -54,8 +54,8 @@ Ide + tema jam ──► LLM (GDD, AGENTS.md, naskah dialog)
 
 | | |
 |---|---|
-| **Initial** | `[ISI: prompt pertama, mis. "buatkan game warung madura mirip papers please di unity"]` |
-| **Masalah** | Kode yang dihasilkan bercampur: logika, UI, dan efek dalam satu MonoBehaviour; event dipanggil dari mana-mana; angka di-hardcode. Tidak cocok untuk tim 4 orang yang bekerja paralel. |
+| **Initial** | "buatkan game warung madura mirip papers please di unity, pemain jaga warung, pembeli datang, bisa cek KTP, terus pilih layani atau tolak" |
+| **Masalah** | Kode yang dihasilkan bercampur: logika, UI, dan efek dalam satu MonoBehaviour; event dipanggil dari mana-mana; angka di-hardcode. Tidak cocok untuk tim yang bekerja paralel di file yang sama. |
 | **Final** | File `AGENTS.md` (±600 baris) yang dibaca otomatis oleh Claude Code di setiap sesi. Isinya: batas wilayah tiap anggota tim, kontrak `GameEvents` yang tidak boleh diubah, definisi data, tabel state machine, urutan event, konvensi kode, dan urutan potong fitur. |
 | **Hasil** | AI menulis kode yang mengikuti kontrak tim: Gameplay hanya mengirim event, efek, audio, dan UI hanya mendengar. 8 EditMode test untuk aturan inti. |
 | **Pelajaran** | Untuk proyek tim, prompt terbaik bukan kalimat panjang di chat, tetapi **dokumen spesifikasi permanen** yang memuat aturan *dan* alasannya. |
@@ -111,11 +111,8 @@ Alur: **prompt → pilih referensi terbaik → tracing manual di Aseprite** (kan
 |---|---|---|---|
 | Ambience dengung lampu | "lamp buzz" | Terdengar seperti efek sci-fi | "Seamless loop, 30 seconds: quiet **50 Hz electrical hum** of an old fluorescent tube lamp in a small shop at night, occasional faint flicker crackle, close mic, no music, no voices." |
 | Ambience jangkrik | "crickets night" | Ada suara burung dan angin kencang | "Seamless loop, 30 seconds: **Indonesian village night** ambience, many crickets chirping at medium distance, calm, no birds, no wind, no music." |
-| Ambience kipas | "fan sound" | Kipas industri, terlalu keras | "Seamless loop, 30 seconds: **cheap plastic electric fan** on low speed in a small room, steady soft whir with a slight rattle." |
 | SFX laci uang | "cash register" | Bunyi "ka-ching" mesin kasir modern | "Small **wooden cash drawer** sliding open, coins rattling inside, short, close-up, dry room." |
 | SFX kantong plastik | "plastic bag" | Terlalu panjang (5 detik) | "Thin **plastic shopping bag** picked up and rustled once, **under 1 second**, close-up." |
-| SFX KTP | "card sound" | Bunyi kartu remi dikocok | "Plastic **ID card placed down on a glass counter**, single light tap, very short." |
-| SFX HP getar | "phone notification" | Nada dering merek tertentu | "Smartphone **vibrating on a glass counter**, two short buzzes, no ringtone." |
 | SFX tolak | "error sound" | Terlalu kasar, bikin kaget | "Short **soft** negative UI sound, low two-note descending tone, muted, not harsh, under 0.6 seconds." |
 | Voice babble | "Indonesian man says 'kopi satu, Cak'" | Logat dan kata-kata aneh, durasi panjang | "**Gibberish mumbling, no real words**, cartoon game character babble, one short phrase about 1 second, *[suara]*." — *[suara]*: anak laki-laki bernada tinggi · bapak paruh baya suara rendah hangat · ibu lelah · pemuda cepat bersemangat · pegawai kantor sopan · pekerja proyek serak. Hasilnya dipotong menjadi **blip** pendek per suku kata. |
 | Musik radio | "dangdut koplo song" | Ada vokal dan lirik, terlalu ramai untuk latar | "**Instrumental** dangdut koplo, 128 BPM, kendang koplo groove, suling bamboo flute melody, electric bass, light keyboard, **lo-fi AM radio sound from a small speaker**, slightly muffled, background music, **no vocals**." — dipotong manual menjadi loop 28 detik |
@@ -127,18 +124,16 @@ Alur: **prompt → pilih referensi terbaik → tracing manual di Aseprite** (kan
 
 ## 3. Troubleshooting saat AI gagal
 
-| Kasus | Gejala | Penyebab | Solusi |
-|---|---|---|---|
-| Bug "utang tidak mengurangi uang" | Pemain melihat angka tidak berubah; AI tidak bisa mereproduksi | Bukan bug logika; efek visual hanya untuk uang naik | Prompt dengan langkah reproduksi, AI mengamati Editor via MCP, tambah efek "-Rp" |
-| Test tidak jalan | AI melaporkan selesai, tetapi test belum diverifikasi | Unity sedang di Play Mode saat AI menjalankan Test Runner | Keluar Play Mode, minta AI menjalankan ulang: "udah keluar play mode, jalankan testnya" |
-| (Dicegah) event "bocor" antar Play | Risiko listener terpanggil dua kali setelah Play kedua | Domain reload dimatikan, field `static` di `GameEvents` tidak ter-reset | `ResetAll()` dengan `[RuntimeInitializeOnLoadMethod(SubsystemRegistration)]`, ditulis sebagai aturan di `AGENTS.md` |
-| AI mengubah file milik orang lain | AI mengedit `.asset` data konten untuk balancing | Permintaan menyentuh angka di data | AI diwajibkan menyebutkannya di laporan; programmer meninjau dan mengabari anggota lain |
-| Gaya karakter tidak konsisten | Tiap prompt menghasilkan proporsi dan framing berbeda | Model tidak "mengingat" karakter sebelumnya | Template prompt tetap (framing, ukuran kepala, outline) dan hanya bagian *[karakter]* yang diganti; konsistensi akhir dijamin lewat tracing manual |
-| Prompt cutscene ditolak | Tool menolak gambar anak merokok | Kebijakan konten soal anak di bawah umur | Prompt hanya meminta suasana dan pose; rokok dan asap ditambahkan manual oleh artist |
-| Teks di gambar rusak | Papan nama dan label di gambar jadi huruf acak | Image AI lemah di teks | Minta "blank sign / no text", tulis teks manual |
-| Loop audio terdengar "patah" | Ada klik di titik ulang ambience/musik | Hasil generasi tidak benar-benar seamless | Crossfade dan potong di zero-crossing di Audacity |
-| Dialog menggurui | NPC memberi tahu pemain mana yang benar | LLM cenderung menambahkan pesan moral | Aturan eksplisit di prompt: "jangan pernah menilai; pembeli tidak tahu dirinya ujian" |
-| Flag tidak konsisten | Pembeli malam 3 merujuk kejadian yang tidak pernah terjadi | Dialog ditulis per karakter, terpisah dari jadwal | Minta **tabel jadwal + flag dulu**, baru dialog; tabel jadi acuan programmer |
+| Kasus (gejala) | Penyebab | Solusi |
+|---|---|---|
+| **Bug "utang tidak mengurangi uang"** — pemain melihat angka tidak berubah; AI tidak bisa mereproduksi | Bukan bug logika; efek visual hanya untuk uang naik | Prompt dengan langkah reproduksi, AI mengamati Editor via MCP, tambah efek "-Rp" |
+| **Test tidak jalan** — AI melaporkan selesai, tetapi test belum diverifikasi | Unity sedang di Play Mode saat AI menjalankan Test Runner | Keluar Play Mode, minta AI menjalankan ulang: "udah keluar play mode, jalankan testnya" |
+| **Gaya karakter tidak konsisten** — tiap prompt menghasilkan proporsi dan framing berbeda | Model tidak "mengingat" karakter sebelumnya | Template prompt tetap (framing, ukuran kepala, outline) dan hanya bagian *[karakter]* yang diganti; konsistensi akhir dijamin lewat tracing manual |
+| **Prompt cutscene ditolak** — tool menolak gambar anak merokok | Kebijakan konten soal anak di bawah umur | Prompt hanya meminta suasana dan pose; rokok dan asap ditambahkan manual oleh artist |
+| **Teks di gambar rusak** — papan nama dan label di gambar jadi huruf acak | Image AI lemah di teks | Minta "blank sign / no text", tulis teks manual |
+| **Loop audio terdengar "patah"** — ada klik di titik ulang ambience/musik | Hasil generasi tidak benar-benar seamless | Crossfade dan potong di zero-crossing di Audacity |
+| **Dialog menggurui** — NPC memberi tahu pemain mana yang benar | LLM cenderung menambahkan pesan moral | Aturan eksplisit di prompt: "jangan pernah menilai; pembeli tidak tahu dirinya ujian" |
+| **Flag tidak konsisten** — pembeli malam 3 merujuk kejadian yang tidak pernah terjadi | Dialog ditulis per karakter, terpisah dari jadwal | Minta **tabel jadwal + flag dulu**, baru dialog; tabel jadi acuan programmer |
 
 ---
 
@@ -157,7 +152,7 @@ Alur: **prompt → pilih referensi terbaik → tracing manual di Aseprite** (kan
 - LLM paham struktur cerita bercabang, tetapi logat Madura-nya dangkal dan kadang stereotip. Kalimat akhir tetap kami sunting sendiri.
 
 **Etika dan hak cipta**
-- Audio dibuat dengan ElevenLabs dan Suno sesuai ketentuan lisensi masing-masing (`[ISI: paket akun]`). Audio pihak ketiga lain berlisensi **CC0** (Freesound); font **Bree Serif** berlisensi SIL OFL 1.1. Daftar lengkap ada di `Assets/Audio/CREDITS.md`.
+- Audio dibuat dengan ElevenLabs dan Suno sesuai ketentuan lisensi masing-masing. Audio pihak ketiga lain berlisensi **CC0** (Freesound); font **Bree Serif** berlisensi SIL OFL 1.1. Daftar lengkap ada di `Assets/Audio/CREDITS.md`.
 - Gambar AI hanya menjadi referensi; karya final adalah hasil tracing artist. Prompt sengaja tidak menyebut nama seniman atau game lain, dan aset bermerek (logo aplikasi judi, merek rokok) diganti dengan versi fiktif. Kami mencantumkan penggunaan AI secara terbuka di halaman itch.io dan di video.
 - Tema sensitif (rokok untuk anak, judi online) ditampilkan sebagai **akibat**, bukan glorifikasi. Game tidak memberi skor moral; pemain menilai sendiri.
 - Kode buatan AI tetap ditinjau manusia dan dites sebelum di-merge ke `main`.
