@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -17,6 +18,9 @@ namespace WarungMadura.Audio
     {
         [SerializeField] private AudioMixerGroup _voiceGroup;
         [SerializeField] private AudioClip _babble;                     // VO_Babble
+        [Tooltip("Suara khusus per karakter, dicocokkan dengan awalan CustomerData.Id (mis. CUS_Ojol). " +
+                 "Tidak cocok = _babble dengan VoicePitch.")]
+        [SerializeField] private CharacterVoice[] _voices;
         [SerializeField, Range(0f, 1f)] private float _volume = 1f;
         [Tooltip("Ambience diredam selama pembeli bicara. Kosong = tanpa ducking.")]
         [SerializeField] private AmbienceSwitcher _ambience;
@@ -37,6 +41,13 @@ namespace WarungMadura.Audio
         [SerializeField, Range(0f, 1f)] private float _scoldVolume = 0.85f;
         [SerializeField] private Vector2 _scoldPhrase = new Vector2(1.2f, 2.6f);   // lama satu omelan (detik)
         [SerializeField] private Vector2 _scoldGap = new Vector2(0.25f, 0.7f);     // jeda tarik napas
+
+        [Serializable]
+        private struct CharacterVoice
+        {
+            public string IdPrefix;
+            public AudioClip Clip;
+        }
 
         private AudioSource _src;
         private Coroutine _talk;
@@ -130,23 +141,39 @@ namespace WarungMadura.Audio
         private void Say(CustomerData c, string line)
         {
             Stop();
-            if (_babble == null || string.IsNullOrEmpty(line)) return;
+            var clip = VoiceFor(c, out bool own);
+            if (clip == null || string.IsNullOrEmpty(line)) return;
 
             int letters = 0;
             foreach (char ch in line) if (char.IsLetter(ch)) letters++;
             if (letters == 0) return;
 
             float duration = Mathf.Clamp(letters * _secondsPerLetter, _minDuration, _maxDuration);
-            float basePitch = c != null && c.VoicePitch > 0f ? c.VoicePitch : 1f;
-            _talk = StartCoroutine(Talk(duration, basePitch + Random.Range(-_pitchJitter, _pitchJitter)));
+            // Suara khusus karakter sudah punya warna sendiri; VoicePitch hanya untuk babble umum.
+            float basePitch = !own && c != null && c.VoicePitch > 0f ? c.VoicePitch : 1f;
+            _talk = StartCoroutine(Talk(clip, duration, basePitch + Random.Range(-_pitchJitter, _pitchJitter)));
         }
 
-        private IEnumerator Talk(float duration, float pitch)
+        private AudioClip VoiceFor(CustomerData c, out bool own)
         {
-            _src.clip = _babble;
+            own = false;
+            if (c != null && !string.IsNullOrEmpty(c.Id) && _voices != null)
+                foreach (var v in _voices)
+                    if (v.Clip != null && !string.IsNullOrEmpty(v.IdPrefix) &&
+                        c.Id.StartsWith(v.IdPrefix, StringComparison.Ordinal))
+                    {
+                        own = true;
+                        return v.Clip;
+                    }
+            return _babble;
+        }
+
+        private IEnumerator Talk(AudioClip clip, float duration, float pitch)
+        {
+            _src.clip = clip;
             _src.pitch = pitch;
             _src.volume = _volume;
-            _src.time = Random.Range(0f, _babble.length);   // titik mulai acak supaya tiap kalimat beda
+            _src.time = Random.Range(0f, clip.length);   // titik mulai acak supaya tiap kalimat beda
             _src.Play();
             if (_ambience != null) _ambience.SetDucked(true);
 

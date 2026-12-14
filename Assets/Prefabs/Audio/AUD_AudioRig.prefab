@@ -117,7 +117,7 @@ MonoBehaviour:
   _refuse: {fileID: 8300000, guid: de9e7eeda8d3c204692c8f99cedca753, type: 3}
   _ktpShow: {fileID: 8300000, guid: feaef39a71528fb45bf7cf098118b437, type: 3}
   _ktpMissing: {fileID: 0}
-  _phoneShow: {fileID: 8300000, guid: feaef39a71528fb45bf7cf098118b437, type: 3}
+  _phoneShow: {fileID: 8300000, guid: d65b1564e69442e8a826b2c7ab638668, type: 3}
   _phoneAppOpen: {fileID: 0}
   _customerLeft: {fileID: 0}
   _pitchJitter: 0.05
@@ -325,6 +325,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: WarungMadura.Audio::WarungMadura.Audio.VoiceBabble
   _voiceGroup: {fileID: 8700874160632121892, guid: 3039c6e69c5aef6499b9eb54dca0d6b2, type: 2}
   _babble: {fileID: 8300000, guid: 1340e9a73fa8f454b9aaf9d513e7ad9c, type: 3}
+  _voices:
+  - IdPrefix: CUS_AnakSD
+    Clip: {fileID: 8300000, guid: 239b1d93046645d794b49d6282d5e8d6, type: 3}
+  - IdPrefix: CUS_BuDarto
+    Clip: {fileID: 8300000, guid: 2fa76ca553c549f69ed773ab820fbbe0, type: 3}
+  - IdPrefix: CUS_IbuRemaja
+    Clip: {fileID: 8300000, guid: 2fa76ca553c549f69ed773ab820fbbe0, type: 3}
+  - IdPrefix: CUS_Ojol
+    Clip: {fileID: 8300000, guid: c1c8d6c5757f44648b81c6f1ffa97a75, type: 3}
+  - IdPrefix: CUS_Remaja
+    Clip: {fileID: 8300000, guid: c1c8d6c5757f44648b81c6f1ffa97a75, type: 3}
+  - IdPrefix: CUS_Mahasiswa
+    Clip: {fileID: 8300000, guid: c1c8d6c5757f44648b81c6f1ffa97a75, type: 3}
+  - IdPrefix: CUS_PakRT
+    Clip: {fileID: 8300000, guid: d0bc39e4ba9045b69a348d572ea8d5bc, type: 3}
+  - IdPrefix: CUS_PakDarto
+    Clip: {fileID: 8300000, guid: 1c05df9027ba4ef1a91249906702446a, type: 3}
   _volume: 1
   _ambience: {fileID: 2285692594929166547}
   _pitchJitter: 0.05
